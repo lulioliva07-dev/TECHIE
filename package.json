@@ -1,0 +1,23 @@
+{
+  "name": "techietesisprueba",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.1.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.2.0",
+    "nodemailer": "^8.0.2",
+    "sqlite3": "^5.1.7",
+    "uuid": "^14.0.0"
+  }
+}
