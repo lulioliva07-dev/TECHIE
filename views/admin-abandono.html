@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuarios incompletos</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Usuarios que no completaron el registro</h1>
+
+  <a class="btn" href="/admin">Volver al panel</a>
+
+  <div class="card-table" style="margin-top:20px;">
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Edad</th>
+          <th>Dificultad visual</th>
+          <th>Tamaño texto</th>
+          <th>Córdoba</th>
+          <th>Ubicación</th>
+          <th>Último paso</th>
+        </tr>
+      </thead>
+
+      <tbody id="tabla-abandono"></tbody>
+    </table>
+
+  </div>
+
+</div>
+
+<script>
+fetch('/abandono-registro')
+  .then(res => res.json())
+  .then(data => {
+    const tabla = document.getElementById("tabla-abandono");
+
+    data.forEach(user => {
+      const fila = `
+        <tr>
+          <td>${user.nombre || '-'}</td>
+          <td>${user.email || '-'}</td>
+          <td>${user.edad || '-'}</td>
+          <td>${user.dificultad_visual || '-'}</td>
+          <td>${user.font_size || '-'}</td>
+          <td>${user.cordoba || '-'}</td>
+          <td>${user.ubicacion || '-'}</td>
+          <td>${user.paso_actual}</td>
+        </tr>
+      `;
+      tabla.innerHTML += fila;
+    });
+  });
+</script>
+
+</body>
+</html>

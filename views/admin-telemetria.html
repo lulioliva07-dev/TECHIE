@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telemetría de aprendizaje - Techie</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/css/usuariosAdmin.css">
+</head>
+<body>
+<div class="tele">
+  <h1>Telemetría de aprendizaje</h1>
+  <p class="sub">Datos capturados automáticamente mientras los usuarios recorren los tutoriales.</p>
+
+  <div class="barra">
+    <div>
+      <label for="selTutorial">Tutorial</label>
+      <select id="selTutorial"><option value="">Todos</option></select>
+    </div>
+    <div>
+      <label for="selFiltro">Período</label>
+      <select id="selFiltro">
+        <option value="todo">Todo</option>
+        <option value="3dias">Últimos 3 días</option>
+        <option value="mes">Último mes</option>
+        <option value="trimestre">Último trimestre</option>
+      </select>
+    </div>
+    <a class="btn" href="/admin/telemetria/exportar.csv">Exportar CSV</a>
+    <a class="btn" href="/admin">Volver al panel</a>
+  </div>
+
+  <div id="contenido">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel">
+      <h2>Tiempo promedio por paso (segundos)</h2>
+      <div class="grafico"><canvas id="graficoPasos"></canvas></div>
+      <p class="nota" id="notaCuello"></p>
+    </div>
+
+    <div class="panel">
+      <h2>Pasos más confusos</h2>
+      <table>
+        <thead>
+          <tr><th>Tutorial</th><th>Paso</th><th>Retroceden</th><th>Tiempo prom.</th><th>Usan voz</th></tr>
+        </thead>
+        <tbody id="ranking"></tbody>
+      </table>
+      <p class="nota">Ordenado por porcentaje de visitas en las que el usuario volvió atrás.</p>
+    </div>
+
+    <div class="dos">
+      <div class="panel">
+        <h2>Tiempo promedio según tamaño de letra</h2>
+        <div class="grafico"><canvas id="graficoLetra"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>Tiempo promedio según dificultad visual</h2>
+        <div class="grafico"><canvas id="graficoVisual"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin-telemetria.js"></script>
+</body>
+</html>

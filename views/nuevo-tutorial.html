@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuevo Tutorial - Techie</title>
+
+  <link rel="stylesheet" href="/css/tutoriales.css">
+  <link rel="stylesheet" href="/css/accesibilidad.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <a href="/admin" class="btn-volver">
+    Volver al panel
+    </a>
+
+    <h1>Crear nuevo tutorial</h1>
+
+    <form action="/admin/tutoriales/nuevo" method="POST">
+
+      <label for="categoria">Categoría</label>
+      <select name="categoria" id="categoria" required>
+        <option value="">Seleccionar</option>
+        <option value="administrativos">Administrativos</option>
+        <option value="bancarios">Bancarios</option>
+        <option value="redes">Redes sociales</option>
+        <option value="financieros">Financieros</option>
+      </select>
+
+      <label for="titulo">Título</label>
+      <input
+        type="text"
+        name="titulo"
+        id="titulo"
+        placeholder="Ingrese el título del tutorial"
+        required
+      >
+
+      <label for="descripcion">Descripción</label>
+      <textarea
+        name="descripcion"
+        id="descripcion"
+        rows="5"
+        placeholder="Describa el contenido del tutorial"
+      ></textarea>
+
+      <label for="video_url">Link del video (YouTube)</label>
+      <input
+        type="url"
+        name="video_url"
+        id="video_url"
+        placeholder="https://youtube.com/..."
+      >
+
+      <label for="evaluacion_url">
+        Link de evaluación (Google Forms)
+      </label>
+      <input
+        type="url"
+        name="evaluacion_url"
+        id="evaluacion_url"
+        placeholder="https://forms.google.com/..."
+      >
+
+      <button type="submit" class="btn-guardar">
+        Guardar tutorial
+      </button>
+
+    </form>
+
+  </div>
+
+  <script src="/js/accesibilidad.js"></script>
+  <script src="/js/javascript.js"></script>
+
+</body>
+</html>

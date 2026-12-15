@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de resultados</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/css/usuariosAdmin.css">
+
+</head>
+<body>
+<main class="pagina">
+
+  <header class="cabecera">
+    <div>
+      <h1>Panel de resultados</h1>
+      <p class="sub">Qué les sirve y qué no a los adultos mayores en Techie.</p>
+    </div>
+    <div class="acciones">
+      <label for="filtro" class="sub" style="margin:0">Período:</label>
+      <select id="filtro">
+        <option value="todo">Todo el tiempo</option>
+        <option value="3dias">Últimos 3 días</option>
+        <option value="semana">Última semana</option>
+        <option value="mes">Último mes</option>
+        <option value="trimestre">Último trimestre</option>
+      </select>
+      <a href="/admin/comentarios?imprimir=1" class="primario" id="lnkPdf" target="_blank" rel="noopener">Encuestas y eventos (PDF)</a>
+      <a href="/admin/exportar/informe.doc" id="lnkWord">Encuestas y eventos (Word)</a>
+      <a href="/admin">Volver al panel</a>
+    </div>
+  </header>
+
+  <div id="cargando" class="vacio">Cargando datos…</div>
+  <div id="contenido" hidden>
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="panel" style="margin-bottom:16px">
+      <h2>Conclusiones principales</h2>
+      <p class="pregunta">Lo más importante que dicen los datos hoy.</p>
+      <ul class="conclusiones" id="conclusiones"></ul>
+    </section>
+
+    <div class="fila-paneles c2">
+      <section class="panel">
+        <h2>¿Qué tutoriales se terminan?</h2>
+        <p class="pregunta">Cada burbuja es un tutorial. Arriba = lo terminan más; a la derecha = lo empiezan más personas (escala logarítmica). El tamaño es la cantidad de pasos.</p>
+        <div class="grafico" id="grafTutoriales"></div>
+        <div class="leyenda" id="leyTutoriales"></div>
+        <details class="mas" id="listaTut" hidden><summary>Ver qué tutorial es cada número</summary><ol id="olTut"></ol><p class="nota" id="sinAct"></p></details>
+      </section>
+
+      <section class="panel">
+        <h2>¿En qué pasos se traba la gente?</h2>
+        <p class="pregunta">Histograma: cuántos problemas hay en cada número de paso, sumando todos los tutoriales.</p>
+        <div class="grafico" id="grafPasos"></div>
+        <div class="leyenda" id="leyPasos"></div>
+        <p class="resumen" id="resumenPasos"></p>
+      </section>
+    </div>
+
+    <div class="fila-paneles c3">
+      <section class="panel">
+        <h2>¿Pudieron hacerlo?</h2>
+        <p class="pregunta">Respuesta al terminar un tutorial.</p>
+        <div id="grafLogro"></div>
+      </section>
+      <section class="panel">
+        <h2>¿Ganan confianza?</h2>
+        <p class="pregunta">Seguridad para hacerlo solos (1 a 5).</p>
+        <div id="grafConfianza"></div>
+      </section>
+      <section class="panel">
+        <h2>¿Qué tan claros son?</h2>
+        <p class="pregunta">Histograma de puntajes (1 = confuso, 5 = muy claro).</p>
+        <div class="grafico" id="grafClaridad"></div>
+      </section>
+    </div>
+
+    <div class="fila-paneles c3d">
+      <section class="panel">
+        <h2>Edad, tutoriales empezados y terminados</h2>
+        <p class="pregunta">Cada punto es una persona. Arrastrá el gráfico para girarlo o usá los botones de abajo.</p>
+        <ul style="margin:0 0 10px;padding-left:18px;font-size:.92rem;color:var(--ink-2);line-height:1.5">
+          <li><b>Izquierda → derecha:</b> la edad de la persona.</li>
+          <li><b>Hacia arriba:</b> cuántos tutoriales terminó.</li>
+          <li><b>Hacia el fondo:</b> cuántos tutoriales empezó.</li>
+          <li><b>Zona sombreada:</b> las personas que terminaron todo lo que empezaron (puntos violetas).</li>
+        </ul>
+        <canvas id="lienzo3d" tabindex="0" role="img" aria-label="Gráfico 3D: cada punto es una persona; eje horizontal edad, eje vertical tutoriales terminados, profundidad tutoriales empezados"></canvas>
+        <div class="leyenda" id="ley3d"></div>
+        <div class="controles3d">
+          <button type="button" id="btnMas" aria-label="Acercar">Acercar ＋</button>
+          <button type="button" id="btnMenos" aria-label="Alejar">Alejar －</button>
+          <button type="button" id="btnFrente">Ver de frente (edad y terminados)</button>
+          <button type="button" id="btnGirar" aria-pressed="false">Girar solo</button>
+          <button type="button" id="btnReset">Restablecer vista</button>
+          <span>Los puntos muy parecidos se separan un poco para que no se tapen; el valor exacto aparece al pasar el mouse.</span>
+        </div>
+        <div id="msg3d"></div>
+      </section>
+
+      <section class="panel">
+        <h2>¿A quiénes les sirve más?</h2>
+        <p class="pregunta">Porcentaje de tutoriales terminados, por grupo.</p>
+        <div class="sub-titulo">Por edad</div>
+        <div class="barras" id="grafEdad"></div>
+        <div class="sub-titulo">Por dificultad visual</div>
+        <div class="barras" id="grafVisual"></div>
+        <div class="sub-titulo">Lectura en voz alta</div>
+        <div class="barras" id="grafVoz"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>¿Dónde viven los usuarios?</h2>
+      <p class="pregunta">Usuarios registrados por provincia. Cuanto más grande el círculo, más usuarios.</p>
+      <div class="mapa-layout">
+        <div id="mapa" role="img" aria-label="Mapa de Argentina con usuarios por provincia"></div>
+        <div class="tabla-scroll" id="tablaUbicacion"></div>
+      </div>
+    </section>
+
+    <p class="nota" id="notaPie"></p>
+  </div>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pct = (n) => (n === null || n === undefined ? "—" : n + "%");
+  const num = (n) => (n === null || n === undefined ? "—" : String(n).replace(".", ","));
+  const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+  const vacio = (txt) => `<div class="vacio">${esc(txt)}</div>`;
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  let datos = null; // última respuesta del servidor (para redibujar al cambiar el tamaño)
+
+  // ---------- Tooltip ----------
+  const tip = $("tip");
+  function mostrarTip(html, ev) {
+    tip.innerHTML = html;
+    tip.classList.add("visible");
+    const r = tip.getBoundingClientRect();
+    let x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+    if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+    tip.style.left = Math.max(8, x) + "px";
+    tip.style.top = Math.max(8, y) + "px";
+  }
+  const ocultarTip = () => tip.classList.remove("visible");
+
+  // ---------- Utilidades de escala ----------
+  function pasoEje(max) { return max <= 5 ? 1 : max <= 10 ? 2 : max <= 25 ? 5 : max <= 50 ? 10 : 20; }
+  function techo(max) { const p = pasoEje(max); return Math.max(p, Math.ceil(max / p) * p); }
+  function marcas(max) { const p = pasoEje(max), m = []; for (let v = 0; v <= max + 1e-9; v += p) m.push(v); return m; }
+  function el(nombre, attrs = {}, hijos = "") {
+    const e = document.createElementNS(SVGNS, nombre);
+    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+    if (hijos) e.innerHTML = hijos;
+    return e;
+  }
+
+  // ---------- Tarjetas y barras HTML ----------
+  function fila({ nombre, detalle, valor, max, texto, alt, chica }) {
+    const ancho = valor === null || valor === undefined ? 0 : Math.max(0, Math.min(100, (valor / max) * 100));
+    return `<div class="fila" title="${esc(nombre + ": " + texto)}">
+      <div class="nombre">${esc(nombre)}${detalle ? `<small>${esc(detalle)}</small>` : ""}</div>
+      <div class="pista" role="presentation"><div class="relleno${alt ? " alt" : ""}" style="width:${ancho}%${chica ? ";opacity:.45" : ""}"></div></div>
+      <div class="num">${esc(texto)}</div>
+    </div>`;
+  }
+
+  function dibujarKpis(k) {
+    const tarjetas = [
+      { cls: "heroe", etiqueta: "Tutoriales que se terminan", valor: pct(k.tasaFinalizacion), detalle: `${k.tutorialesCompletados} de ${k.tutorialesIniciados} iniciados` },
+      { etiqueta: "Usuarios que usaron tutoriales", valor: k.usuariosActivos, detalle: `de ${k.usuariosRegistrados} registrados` },
+      { etiqueta: "Pudieron hacerlo solos", valor: pct(k.logroSolo), detalle: k.respuestasEncuesta ? plural(k.respuestasEncuesta, "respuesta", "respuestas") : "Todavía sin respuestas" },
+      { etiqueta: "Claridad promedio (1 a 5)", valor: num(k.claridadPromedio), detalle: k.respuestasEncuesta ? plural(k.respuestasEncuesta, "respuesta", "respuestas") : "Todavía sin respuestas" },
+      { etiqueta: "Avisos “no entendí”", valor: k.noEntendi, detalle: "pasos marcados como difíciles" },
+    ];
+    $("kpis").innerHTML = tarjetas.map((t) => `<div class="kpi ${t.cls || ""}">
+      <div class="etiqueta">${esc(t.etiqueta)}</div><div class="valor">${esc(t.valor)}</div><div class="detalle">${esc(t.detalle)}</div></div>`).join("");
+  }
+
+  // =====================================================================
+  // 1) SCATTER / BURBUJAS: tutoriales
+  //    x = personas que lo empezaron · y = % que lo terminó · tamaño = pasos · color = categoría
+  // =====================================================================
+  const CATEGORIAS = {
+    bancarios: { nombre: "Bancarios", color: "var(--s1)", texto: "#fff" },
+    administrativos: { nombre: "Administrativos", color: "var(--s2)", texto: "#0b0b0b" },
+    redes: { nombre: "Redes y celular", color: "var(--s3)", texto: "#0b0b0b" },
+  };
+  const categoria = (c) => CATEGORIAS[c] || { nombre: c || "Otros", color: "var(--ink-3)", texto: "#fff" };
+
+  function dibujarBurbujas() {
+    const cont = $("grafTutoriales");
+    const lista = datos.porTutorial.filter((t) => t.iniciaron > 0).sort((a, b) => b.iniciaron - a.iniciaron || b.tasa - a.tasa);
+    if (!lista.length) { cont.innerHTML = vacio("Todavía no hay avances de tutoriales en este período."); $("leyTutoriales").innerHTML = ""; $("listaTut").hidden = true; return; }
+
+    const W = Math.max(300, cont.clientWidth), H = Math.round(Math.min(400, Math.max(280, W * 0.74)));
+    const m = { l: 60, r: 16, t: 14, b: 46 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    // eje horizontal logarítmico: separa los tutoriales con pocas personas, que si no quedarían amontonados
+    const TICKS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+    const xmax = TICKS.find((v) => v >= Math.max(...lista.map((t) => t.iniciaron)) * 1.05) || 1000, xmin = 0.7;
+    const X = (v) => m.l + (Math.log(v / xmin) / Math.log(xmax / xmin)) * pw, Y = (v) => m.t + ph - (v / 112) * ph;   // 112: aire arriba para que el 100% no se corte
+    const R = (pasos) => 6 + pasos * 1.1;
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Gráfico de burbujas de tutoriales" });
+    let g = "";
+    [0, 25, 50, 75, 100].forEach((v) => { g += `<line class="grilla" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><g class="eje"><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}%</text></g>`; });
+    TICKS.filter((v) => v <= xmax).forEach((v) => { g += `<line class="grilla" x1="${X(v)}" x2="${X(v)}" y1="${Y(0)}" y2="${Y(0) + 4}"/><g class="eje"><text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${v}</text></g>`; });
+    g += `<line class="base" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+    g += `<text class="eje-titulo" x="${m.l + pw / 2}" y="${H - 6}" text-anchor="middle">${W >= 480 ? "Personas que empezaron el tutorial (escala logarítmica)" : "Personas que lo empezaron (log)"}</text>`;
+    g += `<text class="eje-titulo" transform="translate(13 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">% que lo terminó</text>`;
+    if (W >= 520) g += `<text class="anota" x="${W - m.r - 4}" y="${Y(0) - 8}" text-anchor="end">Abajo a la derecha: lo empiezan muchos y lo terminan pocos</text>`;
+    svg.innerHTML = g;
+
+    // posiciones; las burbujas con el mismo (x, y) se reparten horizontalmente para no taparse
+    const grupos = new Map();
+    lista.forEach((t, i) => { const k = t.iniciaron + ":" + t.tasa; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(i); });
+    const posiciones = lista.map((t, i) => {
+      const idx = grupos.get(t.iniciaron + ":" + t.tasa);
+      const k = idx.indexOf(i), n = idx.length, r = R(t.pasos);
+      return { x: X(t.iniciaron) + (k - (n - 1) / 2) * r * 1.3, y: Y(t.tasa), r };
+    });
+
+    // las más grandes primero, para que las chicas queden encima
+    lista.map((t, i) => i).sort((a, b) => posiciones[b].r - posiciones[a].r).forEach((i) => {
+      const t = lista[i], p = posiciones[i], c = categoria(t.categoria);
+      const nodo = el("g", { class: "punto", tabindex: "0", role: "img", "aria-label": `${i + 1}. ${t.titulo}: ${t.tasa}% lo terminó, ${t.iniciaron} personas lo empezaron` });
+      nodo.innerHTML = `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" style="fill:${c.color};fill-opacity:.85;stroke:var(--surface);stroke-width:2"/>
+        <text x="${p.x}" y="${p.y + 4.5}" text-anchor="middle" style="fill:${c.texto};font-size:12px;font-weight:700;pointer-events:none">${i + 1}</text>`;
+      const info = (ev) => mostrarTip(`<b>${i + 1}. ${esc(t.titulo)}</b>${plural(t.iniciaron, "persona lo empezó", "personas lo empezaron")}<br>${t.completaron} lo terminaron (${pct(t.tasa)})<br>${t.pasos} pasos${t.claridad !== null ? " · claridad " + num(t.claridad) + "/5" : ""}${t.noEntendi ? " · " + plural(t.noEntendi, "aviso “no entendí”", "avisos “no entendí”") : ""}`, ev);
+      nodo.addEventListener("pointerenter", info);
+      nodo.addEventListener("pointermove", info);
+      nodo.addEventListener("pointerleave", ocultarTip);
+      nodo.addEventListener("focus", () => { const r = nodo.getBoundingClientRect(); info({ clientX: r.right, clientY: r.top }); });
+      nodo.addEventListener("blur", ocultarTip);
+      svg.appendChild(nodo);
+    });
+    cont.replaceChildren(svg);
+
+    const usadas = [...new Set(lista.map((t) => t.categoria))];
+    $("leyTutoriales").innerHTML = usadas.map((c) => `<span><i style="background:${categoria(c).color}"></i>${esc(categoria(c).nombre)}</span>`).join("") + `<span>Tamaño = cantidad de pasos</span>`;
+
+    const sin = datos.porTutorial.length - lista.length;
+    $("listaTut").hidden = false;
+    $("olTut").innerHTML = lista.map((t) => `<li>${esc(t.titulo)} <small>(${pct(t.tasa)} · ${t.iniciaron})</small></li>`).join("");
+    $("sinAct").textContent = sin ? `${plural(sin, "tutorial sin actividad", "tutoriales sin actividad")} en este período (no aparecen en el gráfico).` : "";
+  }
+
+  // =====================================================================
+  // 2) HISTOGRAMA de pasos problemáticos (apilado: se detuvieron + no entendí)
+  // =====================================================================
+  function dibujarHistPasos() {
+    const cont = $("grafPasos"), h = datos.histPasos;
+    const total = h.reduce((s, p) => s + p.noEntendi + p.abandonos, 0);
+    if (!total) {
+      cont.innerHTML = vacio("Todavía no hay avisos “no entendí” ni abandonos en este período.");
+      $("leyPasos").innerHTML = ""; $("resumenPasos").textContent = ""; return;
+    }
+    const W = Math.max(300, cont.clientWidth), H = Math.round(Math.min(340, Math.max(250, W * 0.62)));
+    const m = { l: 40, r: 10, t: 22, b: 44 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const ymax = techo(Math.max(3, ...h.map((p) => p.noEntendi + p.abandonos)) * 1.12);
+    const Y = (v) => m.t + ph - (v / ymax) * ph;
+    const banda = pw / h.length, ancho = Math.min(48, banda * 0.62);
+
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Histograma de problemas por número de paso" });
+    let g = "";
+    marcas(ymax).forEach((v) => { g += `<line class="grilla" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><g class="eje"><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text></g>`; });
+    g += `<line class="base" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+    g += `<text class="eje-titulo" x="${m.l + pw / 2}" y="${H - 6}" text-anchor="middle">Número de paso</text>`;
+    g += `<text class="eje-titulo" transform="translate(11 ${m.t + ph / 2}) rotate(-90)" text-anchor="middle">Cantidad de problemas</text>`;
+    svg.innerHTML = g;
+
+    h.forEach((p, i) => {
+      const cx = m.l + banda * (i + 0.5), x0 = cx - ancho / 2;
+      const hAb = (p.abandonos / ymax) * ph, hNo = (p.noEntendi / ymax) * ph;
+      const gap = p.abandonos > 0 && p.noEntendi > 0 ? 2 : 0;
+      const nodo = el("g", { class: "barra-h", tabindex: "0", role: "img", "aria-label": `Paso ${p.paso}: ${p.noEntendi} “no entendí”, ${p.abandonos} se detuvieron` });
+      let s = `<rect x="${x0 - 4}" y="${m.t}" width="${ancho + 8}" height="${ph}" fill="transparent"/>`; // zona de hover más grande que la barra
+      // abajo: se detuvieron (azul), arriba: no entendí (naranja); extremo superior redondeado
+      if (p.abandonos > 0) s += `<rect x="${x0}" y="${Y(0) - hAb}" width="${ancho}" height="${hAb}" rx="${p.noEntendi > 0 ? 0 : 4}" style="fill:var(--s1)"/>`;
+      if (p.noEntendi > 0) s += `<rect x="${x0}" y="${Y(0) - hAb - hNo - gap}" width="${ancho}" height="${hNo}" rx="4" style="fill:var(--s2)"/>`;
+      const tot = p.noEntendi + p.abandonos;
+      if (tot > 0) s += `<text class="valor-barra" x="${cx}" y="${Y(0) - hAb - hNo - gap - 6}" text-anchor="middle">${tot}</text>`;
+      s += `<g class="eje"><text x="${cx}" y="${H - m.b + 18}" text-anchor="middle">${p.paso}</text></g>`;
+      nodo.innerHTML = s;
+      const info = (ev) => mostrarTip(`<b>Paso ${p.paso}</b>${p.noEntendi} “no entendí” · ${p.abandonos} se detuvieron acá` +
+        (p.detalle.length ? "<br>" + p.detalle.map((d) => `• ${esc(d.tutorial.length > 48 ? d.tutorial.slice(0, 47) + "…" : d.tutorial)} (${d.noEntendi + d.abandonos})`).join("<br>") : ""), ev);
+      nodo.addEventListener("pointerenter", info); nodo.addEventListener("pointermove", info); nodo.addEventListener("pointerleave", ocultarTip);
+      nodo.addEventListener("focus", () => { const r = nodo.getBoundingClientRect(); info({ clientX: r.right, clientY: r.top }); });
+      nodo.addEventListener("blur", ocultarTip);
+      svg.appendChild(nodo);
+    });
+    cont.replaceChildren(svg);
+
+    $("leyPasos").innerHTML = `<span><i style="background:var(--s1)"></i>Se detuvieron en ese paso</span><span><i style="background:var(--s2)"></i>Marcaron “no entendí”</span>`;
+    const peor = h.reduce((a, b) => (b.noEntendi + b.abandonos > a.noEntendi + a.abandonos ? b : a));
+    const sumaPeor = peor.noEntendi + peor.abandonos;
+    $("resumenPasos").textContent = `El paso ${peor.paso} concentra ${sumaPeor} de los ${total} problemas (${Math.round((sumaPeor / total) * 100)}%).`;
+  }
+
+  // =====================================================================
+  // 3) HISTOGRAMA de claridad (1 a 5)
+  // =====================================================================
+  function dibujarHistClaridad() {
+    const cont = $("grafClaridad"), h = datos.histClaridad, total = h.reduce((s, b) => s + b.total, 0);
+    if (!total) { cont.innerHTML = vacio("Todavía no hay puntajes. Se juntan en la encuesta al terminar cada tutorial."); return; }
+    const W = Math.max(240, cont.clientWidth), H = Math.round(Math.min(230, Math.max(190, W * 0.62)));
+    const m = { l: 32, r: 6, t: 20, b: 44 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const ymax = techo(Math.max(2, ...h.map((b) => b.total)) * 1.15);
+    const Y = (v) => m.t + ph - (v / ymax) * ph;
+    const banda = pw / 5, ancho = Math.min(40, banda * 0.7);
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Histograma de claridad" });
+    let g = "";
+    marcas(ymax).forEach((v) => { g += `<line class="grilla" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><g class="eje"><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text></g>`; });
+    g += `<line class="base" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+    svg.innerHTML = g;
+    h.forEach((b, i) => {
+      const cx = m.l + banda * (i + 0.5), alto = (b.total / ymax) * ph;
+      const nodo = el("g", { class: "barra-h", tabindex: "0", role: "img", "aria-label": `Puntaje ${b.valor}: ${b.total} respuestas` });
+      nodo.innerHTML = `<rect x="${cx - ancho / 2 - 3}" y="${m.t}" width="${ancho + 6}" height="${ph}" fill="transparent"/>` +
+        (b.total ? `<rect x="${cx - ancho / 2}" y="${Y(0) - alto}" width="${ancho}" height="${alto}" rx="4" style="fill:var(--s1)"/><text class="valor-barra" x="${cx}" y="${Y(0) - alto - 6}" text-anchor="middle">${b.total}</text>` : "") +
+        `<g class="eje"><text x="${cx}" y="${H - m.b + 16}" text-anchor="middle">${b.valor}</text></g>`;
+      const info = (ev) => mostrarTip(`<b>Puntaje ${b.valor} de 5</b>${plural(b.total, "respuesta", "respuestas")} (${Math.round((b.total / total) * 100)}%)`, ev);
+      nodo.addEventListener("pointerenter", info); nodo.addEventListener("pointermove", info); nodo.addEventListener("pointerleave", ocultarTip);
+      svg.appendChild(nodo);
+    });
+    svg.appendChild(el("text", { class: "eje-titulo", x: m.l, y: H - 6, "text-anchor": "start" }, "1 = confuso"));
+    svg.appendChild(el("text", { class: "eje-titulo", x: W - m.r, y: H - 6, "text-anchor": "end" }, "5 = muy claro"));
+    cont.replaceChildren(svg);
+  }
+
+  // ---------- Logro y confianza ----------
+  function dibujarLogro() {
+    const total = datos.kpis.respuestasEncuesta;
+    if (!total) { $("grafLogro").innerHTML = vacio("Todavía no hay respuestas. La pregunta aparece cuando un usuario termina un tutorial."); return; }
+    const clases = ["a1", "a2", "a3"], colores = ["var(--s1)", "var(--s2)", "var(--s3)"];
+    const partes = datos.logro.map((l, i) => ({ ...l, cls: clases[i], color: colores[i], p: Math.round((l.total / total) * 100) }));
+    $("grafLogro").innerHTML =
+      `<div class="apilada" role="img" aria-label="${esc(partes.map((p) => `${p.nombre}: ${p.p}%`).join(", "))}">` +
+      partes.filter((p) => p.total > 0).map((p) => `<div class="${p.cls}" style="flex:${p.total}" title="${esc(p.nombre)}: ${p.total} (${p.p}%)">${p.p >= 8 ? p.p + "%" : ""}</div>`).join("") +
+      `</div><div class="leyenda">` +
+      partes.map((p) => `<span><i style="background:${p.color}"></i>${esc(p.nombre)}: <b>${p.total}</b></span>`).join("") +
+      `</div><p class="nota">${plural(total, "respuesta", "respuestas")}.</p>`;
+  }
+
+  function dibujarConfianza() {
+    const k = datos.kpis;
+    if (!k.parConfianza) { $("grafConfianza").innerHTML = vacio("Todavía no hay personas que hayan respondido antes y después de un tutorial."); return; }
+    $("grafConfianza").innerHTML = `<div class="barras">` +
+      fila({ nombre: "Antes", valor: k.confianzaAntes, max: 5, texto: num(k.confianzaAntes), alt: true }) +
+      fila({ nombre: "Después", valor: k.confianzaDespues, max: 5, texto: num(k.confianzaDespues) }) +
+      `</div><p class="nota">${plural(k.parConfianza, "persona-tutorial", "personas-tutorial")} con ambas respuestas.</p>`;
+  }
+
+  // ---------- Segmentos (edad, visual, voz) ----------
+  const NOMBRES = { no: "Sin dificultad", leve: "Dificultad leve", moderada: "Dificultad moderada", severa: "Dificultad severa" };
+  function dibujarGrupos(destino, grupos, textoVacio) {
+    grupos = grupos.map((g) => ({ ...g, nombre: NOMBRES[g.nombre] || g.nombre }));
+    const con = grupos.filter((g) => g.activos > 0 && g.tasa !== null);
+    $(destino).innerHTML = con.length
+      ? con.map((g) => fila({ nombre: g.nombre, detalle: `${g.activos} de ${g.usuarios} usaron tutoriales` + (g.activos < 3 ? " · pocos datos" : ""), valor: g.tasa, max: 100, texto: pct(g.tasa), chica: g.activos < 3 })).join("")
+      : vacio(textoVacio);
+  }
+  function dibujarVoz() {
+    const v = datos.voz;
+    $("grafVoz").innerHTML = !v.usuariosConVoz || !v.usuariosSinVoz
+      ? vacio("Todavía no se puede comparar: hacen falta usuarios que la usaron y otros que no.")
+      : fila({ nombre: "La usaron", detalle: plural(v.usuariosConVoz, "usuario", "usuarios"), valor: v.tasaConVoz, max: 100, texto: pct(v.tasaConVoz) }) +
+        fila({ nombre: "No la usaron", detalle: plural(v.usuariosSinVoz, "usuario", "usuarios"), valor: v.tasaSinVoz, max: 100, texto: pct(v.tasaSinVoz), alt: true });
+  }
+
+  // =====================================================================
+  // 4) SCATTER 3D (canvas, sin librerías): edad × empezados × terminados
+  // =====================================================================
+  const G3 = { zoom: 1, hover: null, yaw: -0.5, pitch: 0.3, auto: false, puntos: [], proy: [], dpr: 1, W: 0, H: 0, raf: null };
+  const VISTA0 = { yaw: -0.5, pitch: 0.3 };
+
+  function prepararPuntos3d() {
+    const pts = datos.puntosUsuarios;
+    const lienzo = $("lienzo3d");
+    if (pts.length < 3) {
+      lienzo.hidden = true; $("ley3d").innerHTML = ""; document.querySelector(".controles3d").hidden = true;
+      $("msg3d").innerHTML = vacio("Hacen falta al menos 3 personas con edad cargada que hayan empezado tutoriales para armar este gráfico.");
+      return false;
+    }
+    lienzo.hidden = false; document.querySelector(".controles3d").hidden = false; $("msg3d").innerHTML = "";
+    const emin = Math.floor(Math.min(...pts.map((p) => p.edad)) / 10) * 10;
+    let emax = Math.ceil(Math.max(...pts.map((p) => p.edad)) / 10) * 10;
+    if (emax - emin < 20) emax = emin + 20;
+    const nmax = techo(Math.max(2, Math.ceil(Math.max(...pts.map((p) => p.iniciados)))));   // número redondo para que las marcas sean 0, 5, 10…
+    G3.rango = { emin, emax, nmax };
+    G3.puntos = pts.map((p) => {
+      const tasa = p.iniciados ? p.completados / p.iniciados : 0;
+      return {
+        edad: p.edad, iniciados: p.iniciados, completados: p.completados,
+        X: ((p.edad - emin) / (emax - emin)) * 2 - 1, Y: (p.iniciados / nmax) * 2 - 1, Z: (p.completados / nmax) * 2 - 1,
+        clase: p.completados === 0 ? 0 : tasa >= 1 ? 2 : 1,
+      };
+    });
+    separarPuntos(G3.puntos);
+    const n = G3.puntos.length;
+    G3.centro = { X: G3.puntos.reduce((s, q) => s + q.X, 0) / n, Y: G3.puntos.reduce((s, q) => s + q.Y, 0) / n, Z: G3.puntos.reduce((s, q) => s + q.Z, 0) / n };
+    $("ley3d").innerHTML = `<span><i style="background:var(--s1)"></i>Terminó todo lo que empezó</span><span><i style="background:var(--s2)"></i>Terminó algunos pero no todos</span><span><i style="background:var(--ink-3)"></i>No terminó ninguno</span>`;
+    return true;
+  }
+
+  // Los puntos que quedarían casi encimados se alejan un poco entre sí (máximo CAP del valor real).
+  // Los valores exactos siempre se ven al pasar el mouse.
+  function separarPuntos(pts) {
+    const MIN = 0.13, CAP = 0.16, base = pts.map((p) => ({ X: p.X, Y: p.Y, Z: p.Z }));
+    const lim = (v, b) => Math.max(-1, Math.min(1, Math.max(b - CAP, Math.min(b + CAP, v))));
+    for (let it = 0; it < 80; it++) {
+      for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) {
+        let dx = pts[b].X - pts[a].X, dy = pts[b].Y - pts[a].Y, dz = pts[b].Z - pts[a].Z, d = Math.hypot(dx, dy, dz);
+        if (d >= MIN) continue;
+        if (d < 1e-6) { const ang = (a * 2.399 + b * 1.7); dx = Math.cos(ang); dy = Math.sin(ang); dz = Math.cos(ang * 1.3); d = Math.hypot(dx, dy, dz); }
+        const f = ((MIN - Math.hypot(pts[b].X - pts[a].X, pts[b].Y - pts[a].Y, pts[b].Z - pts[a].Z)) / 2 + 0.002) / d;
+        pts[a].X = lim(pts[a].X - dx * f, base[a].X); pts[a].Y = lim(pts[a].Y - dy * f, base[a].Y); pts[a].Z = lim(pts[a].Z - dz * f, base[a].Z);
+        pts[b].X = lim(pts[b].X + dx * f, base[b].X); pts[b].Y = lim(pts[b].Y + dy * f, base[b].Y); pts[b].Z = lim(pts[b].Z + dz * f, base[b].Z);
+      }
+    }
+  }
+
+  function dimensionar3d() {
+    const lienzo = $("lienzo3d"), W = Math.max(280, lienzo.parentElement.clientWidth);
+    const H = Math.round(Math.min(560, Math.max(380, W * 0.75)));
+    G3.dpr = window.devicePixelRatio || 1; G3.W = W; G3.H = H;
+    lienzo.width = Math.round(W * G3.dpr); lienzo.height = Math.round(H * G3.dpr);
+    lienzo.style.height = H + "px";
+  }
+
+  function proyectar(X, Y, Z) {
+    // al acercar, la vista se va centrando en donde están los puntos (no en el centro de la caja vacía)
+    const k = Math.max(0, Math.min(1, (G3.zoom - 1) / 0.6)), c = G3.centro || { X: 0, Y: 0, Z: 0 };
+    X -= c.X * k; Y -= c.Y * k; Z -= c.Z * k;
+    const cy = Math.cos(G3.yaw), sy = Math.sin(G3.yaw), cp = Math.cos(G3.pitch), sp = Math.sin(G3.pitch);
+    const x1 = X * cy - Y * sy, y1 = X * sy + Y * cy;     // giro alrededor del eje vertical
+    const sv = Z * cp + y1 * sp, prof = y1 * cp - Z * sp;  // inclinación (vista desde arriba)
+    const f = 1 / (1 + prof * 0.14);                       // perspectiva suave
+    const esc3 = Math.min(G3.W * 0.36, G3.H * 0.30) * G3.zoom;
+    return { x: G3.W / 2 + x1 * esc3 * f, y: G3.H / 2 + 6 - sv * esc3 * f, prof, f };
+  }
+
+  function dibujar3d() {
+    const lienzo = $("lienzo3d");
+    if (lienzo.hidden || !G3.puntos.length) return;
+    const ctx = lienzo.getContext("2d");
+    ctx.setTransform(G3.dpr, 0, 0, G3.dpr, 0, 0);
+    ctx.clearRect(0, 0, G3.W, G3.H);
+    const linea = css("--line"), tinta = css("--ink-3"), tinta2 = css("--ink-2"), sup = css("--surface");
+    const colores = [css("--ink-3"), css("--s2"), css("--s1")];
+    const { emin, emax, nmax } = G3.rango;
+
+    // caja: 8 vértices y 12 aristas
+    const V = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map((v) => proyectar(...v));
+    const A = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+    ctx.lineWidth = 1; ctx.strokeStyle = linea;
+    A.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(V[a].x, V[a].y); ctx.lineTo(V[b].x, V[b].y); ctx.stroke(); });
+
+    // piso con grilla suave
+    ctx.strokeStyle = linea; ctx.globalAlpha = 0.55;
+    for (let i = 1; i < 4; i++) {
+      const t = -1 + (i * 2) / 4;
+      let a = proyectar(t, -1, -1), b = proyectar(t, 1, -1); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      a = proyectar(-1, t, -1); b = proyectar(1, t, -1); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // plano sombreado: ahí caen quienes terminaron TODO lo que empezaron (terminados = empezados)
+    const PL = [[-1, -1, -1], [1, -1, -1], [1, 1, 1], [-1, 1, 1]].map((v) => proyectar(...v));
+    const verde = css("--s1");
+    ctx.beginPath(); PL.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y))); ctx.closePath();
+    ctx.globalAlpha = 0.06; ctx.fillStyle = verde; ctx.fill();
+    ctx.globalAlpha = 0.4; ctx.strokeStyle = verde; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.lineWidth = 1;
+
+    // etiquetas de ejes: cada una se aleja del centro de la caja para no taparse
+    const centro = proyectar(0, 0, 0);
+    const etiqueta = (texto, p, color, negrita) => {
+      const dx = p.x - centro.x, dy = p.y - centro.y, d = Math.hypot(dx, dy) || 1;
+      ctx.font = `${negrita ? "600 " : ""}12px system-ui, sans-serif`;
+      ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const ancho = ctx.measureText(texto).width / 2 + 6;
+      const tx = Math.min(G3.W - ancho, Math.max(ancho, p.x + (dx / d) * 14));   // siempre dentro del lienzo
+      const ty = Math.min(G3.H - 10, Math.max(10, p.y + (dy / d) * 12));
+      ctx.fillText(texto, tx, ty);
+    };
+    const marcasN = marcas(nmax).filter((v) => v > 0);   // el 0 queda en la esquina, sin etiqueta repetida
+    for (let i = 0; i <= 2; i++) etiqueta(String(Math.round(emin + ((emax - emin) * i) / 2)), proyectar(-1 + i, -1, -1), tinta);
+    // si el eje de profundidad se ve muy corto (vista de frente), se omite para que no se pisen los números
+    const a0 = proyectar(1, -1, -1), a1 = proyectar(1, 1, -1);
+    const fondoVisible = Math.hypot(a1.x - a0.x, a1.y - a0.y) > 70;
+    if (fondoVisible) marcasN.forEach((v) => etiqueta(String(v), proyectar(1, -1 + (2 * v) / nmax, -1), tinta));
+    marcasN.forEach((v) => etiqueta(String(v), proyectar(-1, -1, -1 + (2 * v) / nmax), tinta));
+    etiqueta("Edad (años) →", proyectar(0, -1, -1.28), tinta2, true);
+    if (fondoVisible) etiqueta("Tutoriales empezados (fondo)", proyectar(1.28, 0, -1), tinta2, true);
+    else { ctx.font = "12px system-ui, sans-serif"; ctx.fillStyle = tinta; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic"; ctx.fillText("En esta vista no se ve cuántos empezó cada persona (pasá el mouse por un punto).", G3.W - 8, 18); }
+    etiqueta("Tutoriales terminados ↑", proyectar(-1.28, -1, 0), tinta2, true);
+
+    // puntos: se ordenan de atrás hacia adelante; cada uno lleva una línea al piso para ubicar su altura
+    G3.proy = G3.puntos.map((p) => ({ p, a: proyectar(p.X, p.Y, p.Z), piso: proyectar(p.X, p.Y, -1) }));
+    G3.proy.sort((u, v) => v.a.prof - u.a.prof);
+    G3.proy.forEach(({ p, a, piso }) => {
+      ctx.strokeStyle = linea; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(piso.x, piso.y); ctx.stroke();
+      ctx.fillStyle = linea; ctx.beginPath(); ctx.arc(piso.x, piso.y, 2, 0, 6.2832); ctx.fill();
+    });
+    G3.proy.forEach(({ p, a }) => {
+      const r = Math.max(4, 5.5 * a.f);
+      ctx.beginPath(); ctx.arc(a.x, a.y, r + 2, 0, 6.2832); ctx.fillStyle = sup; ctx.fill();   // aro del color de la superficie
+      ctx.beginPath(); ctx.arc(a.x, a.y, r, 0, 6.2832); ctx.fillStyle = colores[p.clase]; ctx.fill();
+    });
+    // punto señalado con el mouse: aro oscuro y línea de guía hasta el piso
+    const hv = G3.hover && G3.proy.find((q) => q.p === G3.hover);
+    if (hv) {
+      ctx.strokeStyle = tinta2; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(hv.a.x, hv.a.y); ctx.lineTo(hv.piso.x, hv.piso.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(hv.a.x, hv.a.y, Math.max(4, 5.5 * hv.a.f) + 5, 0, 6.2832); ctx.stroke(); ctx.lineWidth = 1;
+    }
+  }
+
+  function pedir3d() { if (!G3.raf) G3.raf = requestAnimationFrame(() => { G3.raf = null; dibujar3d(); }); }
+
+  function iniciar3d() {
+    const lienzo = $("lienzo3d");
+    let arrastre = null;
+    lienzo.addEventListener("pointerdown", (e) => { arrastre = { x: e.clientX, y: e.clientY, tipo: e.pointerType }; lienzo.setPointerCapture(e.pointerId); ocultarTip(); });
+    lienzo.addEventListener("pointermove", (e) => {
+      if (arrastre) {
+        G3.yaw += (e.clientX - arrastre.x) * 0.012;
+        if (arrastre.tipo !== "touch") G3.pitch = Math.max(0.05, Math.min(1.45, G3.pitch + (e.clientY - arrastre.y) * 0.008));
+        arrastre.x = e.clientX; arrastre.y = e.clientY; pedir3d(); return;
+      }
+      // tooltip del punto más cercano
+      const r = lienzo.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      let mejor = null, dmin = 16;
+      G3.proy.forEach((q) => { const d = Math.hypot(q.a.x - mx, q.a.y - my); if (d < dmin) { dmin = d; mejor = q.p; } });
+      if (G3.hover !== mejor) { G3.hover = mejor; pedir3d(); }
+      if (mejor) mostrarTip(`<b>Una persona de ${mejor.edad} años</b>Empezó ${plural(mejor.iniciados, "tutorial", "tutoriales")}<br>Terminó ${mejor.completados}`, e); else ocultarTip();
+    });
+    const soltar = () => { arrastre = null; };
+    lienzo.addEventListener("pointerup", soltar); lienzo.addEventListener("pointercancel", soltar);
+    lienzo.addEventListener("pointerleave", () => { ocultarTip(); G3.hover = null; pedir3d(); });
+    lienzo.addEventListener("keydown", (e) => {
+      const paso = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key];
+      if (!paso) return; e.preventDefault();
+      G3.yaw += paso[0]; G3.pitch = Math.max(0.05, Math.min(1.45, G3.pitch + paso[1])); pedir3d();
+    });
+
+    const btnGirar = $("btnGirar");
+    let timer = null;
+    const reducir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    btnGirar.addEventListener("click", () => {
+      G3.auto = !G3.auto; btnGirar.setAttribute("aria-pressed", String(G3.auto));
+      clearInterval(timer);
+      if (G3.auto) timer = setInterval(() => { G3.yaw += reducir ? 0.01 : 0.02; pedir3d(); }, 40);
+    });
+    $("btnMas").addEventListener("click", () => { G3.zoom = Math.min(2.4, G3.zoom * 1.25); pedir3d(); });
+    $("btnMenos").addEventListener("click", () => { G3.zoom = Math.max(0.7, G3.zoom / 1.25); pedir3d(); });
+    $("btnFrente").addEventListener("click", () => { G3.yaw = 0; G3.pitch = 0.05; pedir3d(); });
+    $("btnReset").addEventListener("click", () => { G3.yaw = VISTA0.yaw; G3.pitch = VISTA0.pitch; G3.zoom = 1; pedir3d(); });
+  }
+
+  // ---------- Mapa ----------
+  const COORDS = {
+    "buenos aires": [-36.6, -60.0], "caba": [-34.6, -58.4], "ciudad autonoma de buenos aires": [-34.6, -58.4],
+    "catamarca": [-28.47, -65.78], "chaco": [-26.8, -60.6], "chubut": [-43.3, -65.1], "cordoba": [-31.42, -64.19],
+    "corrientes": [-27.47, -58.83], "entre rios": [-32.0, -59.2], "formosa": [-25.2, -59.9], "jujuy": [-23.5, -65.8],
+    "la pampa": [-37.1, -65.4], "la rioja": [-29.4, -66.9], "mendoza": [-34.6, -68.5], "misiones": [-26.9, -54.6],
+    "neuquen": [-38.95, -68.06], "rio negro": [-40.0, -67.8], "salta": [-24.8, -65.4], "san juan": [-30.5, -68.9],
+    "san luis": [-33.3, -66.3], "santa cruz": [-48.8, -70.0], "santa fe": [-31.0, -60.9],
+    "santiago del estero": [-27.8, -63.3], "tierra del fuego": [-54.0, -67.7], "tucuman": [-26.8, -65.2],
+  };
+  const clave = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  let mapa = null, capa = null;
+  function dibujarMapa() {
+    const lista = datos.ubicaciones;
+    const ubicadas = lista.filter((u) => COORDS[clave(u.nombre)]);
+    const noReconocidas = lista.filter((u) => !COORDS[clave(u.nombre)]);
+    $("tablaUbicacion").innerHTML = lista.length
+      ? `<table><thead><tr><th>Provincia</th><th class="n">Usuarios</th></tr></thead><tbody>` +
+        lista.map((u) => `<tr><td>${esc(u.nombre)}</td><td class="n"><b>${u.total}</b></td></tr>`).join("") + `</tbody></table>` +
+        (noReconocidas.length ? `<p class="nota">No se pudieron ubicar en el mapa: ${noReconocidas.map((u) => esc(u.nombre)).join(", ")}.</p>` : "")
+      : vacio("Todavía no hay usuarios con provincia cargada.");
+    if (typeof L === "undefined") { $("mapa").innerHTML = vacio("No se pudo cargar el mapa (sin conexión)."); return; }
+    if (!mapa) {
+      mapa = L.map("mapa", { scrollWheelZoom: false }).setView([-38.5, -64], 4);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(mapa);
+      capa = L.layerGroup().addTo(mapa);
+    }
+    capa.clearLayers();
+    ubicadas.forEach((u) => L.circleMarker(COORDS[clave(u.nombre)], { radius: 8 + Math.sqrt(u.total) * 6, fillColor: "#6f42c1", color: "#ffffff", weight: 2, fillOpacity: 0.75 })
+      .addTo(capa).bindTooltip(`${u.nombre}: ${plural(u.total, "usuario", "usuarios")}`));
+  }
+
+  // ---------- Carga y redibujado ----------
+  function dibujarGraficosAdaptables() {
+    dibujarBurbujas(); dibujarHistPasos(); dibujarHistClaridad();
+    if (G3.listo) { dimensionar3d(); dibujar3d(); }
+  }
+
+  function actualizarEnlaces() {
+    const f = encodeURIComponent($("filtro").value);
+    $("lnkPdf").href = `/admin/comentarios?filtro=${f}&imprimir=1`;
+    $("lnkWord").href = `/admin/exportar/informe.doc?filtro=${f}`;
+  }
+
+  async function cargar() {
+    actualizarEnlaces();
+    $("cargando").hidden = false; $("cargando").textContent = "Cargando datos…";
+    try {
+      const r = await fetch("/admin/api/dashboard?filtro=" + encodeURIComponent($("filtro").value), { credentials: "same-origin" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      datos = await r.json();
+
+      $("cargando").hidden = true; $("contenido").hidden = false;   // visible antes de medir anchos
+
+      dibujarKpis(datos.kpis);
+      $("conclusiones").innerHTML = datos.conclusiones.length
+        ? datos.conclusiones.map((c) => `<li>${esc(c)}</li>`).join("")
+        : "<li>Todavía no hay suficientes datos para sacar conclusiones.</li>";
+      dibujarLogro(); dibujarConfianza();
+      dibujarGrupos("grafEdad", datos.porEdad, "Todavía no hay usuarios con edad cargada que hayan usado tutoriales.");
+      dibujarGrupos("grafVisual", datos.porVisual, "Todavía no hay datos de dificultad visual con tutoriales usados.");
+      dibujarVoz();
+      G3.listo = prepararPuntos3d();
+      dibujarGraficosAdaptables();
+      dibujarMapa();
+
+      $("notaPie").textContent = "Los porcentajes con pocas personas pueden cambiar mucho: mirá la cantidad que figura en cada gráfico (las barras más claras tienen menos de 3 personas). " +
+        "Actualizado " + new Date(datos.generado).toLocaleString("es-AR") + ".";
+      if (mapa) setTimeout(() => mapa.invalidateSize(), 50);
+    } catch (e) {
+      console.error(e);
+      $("cargando").hidden = false;
+      $("cargando").textContent = "No se pudieron cargar los datos. Verificá que hayas iniciado sesión como administrador.";
+    }
+  }
+
+  let ultimoAncho = 0, esperando = null;
+  new ResizeObserver(() => {
+    const ancho = document.querySelector(".pagina").clientWidth;
+    if (!datos || ancho === ultimoAncho) return;
+    ultimoAncho = ancho; clearTimeout(esperando);
+    esperando = setTimeout(dibujarGraficosAdaptables, 120);
+  }).observe(document.querySelector(".pagina"));
+  if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (datos) { dibujarGraficosAdaptables(); } });
+
+  $("filtro").addEventListener("change", () => {
+    try { history.replaceState(null, "", "?filtro=" + $("filtro").value); } catch (e) {}
+    cargar();
+  });
+  const inicial = new URLSearchParams(location.search).get("filtro");
+  if (inicial && [...$("filtro").options].some((o) => o.value === inicial)) $("filtro").value = inicial;
+  iniciar3d();
+  cargar();
+})();
+</script>
+</body>
+</html>

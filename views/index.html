@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techie</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tu CSS personalizado -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/accesibilidad.css">
+</head>
+
+<body>
+
+
+    <!-- Header -->
+  <header class="header text-black py-5">
+    <nav class="navbar navbar-expand-lg shadow-sm container rounded-3 px-4">
+        <img src="/images/logotechie.webp" alt="Logo de Techie" class="logo me-3">
+       <ul class="navbar-nav ms-auto gap-3">
+          <li class="nav-item"><a class="nav-link text-dark" id="boton-cursos">Cursos</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" id="quienes-somos">¿Quiénes somos?</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="/sitiosoficiales">Sitios Oficiales</a></li>
+          <li class="nav-item"><a class="nav-link text-dark" href="/assistant">Assistant</a></li>
+  
+        </ul>
+
+        <div id="usuario-menu" class="d-flex gap-0 ms-auto"></div>
+        <button id="btnAccesibilidad" class="btn-accesibilidad">
+         Ajustes
+        </button> 
+
+
+        
+    </nav>
+
+    <div id="panelAccesibilidad" class="panel-accesibilidad">
+
+
+        <h5>
+        Accesibilidad
+        </h5>
+
+
+        <label>
+        🔤 Tamaño de letra
+        </label>
+
+
+        <select id="cambiarTexto">
+
+          <option value="texto-normal">
+          Normal
+          </option>
+
+          <option value="texto-grande">
+          Grande
+          </option>
+
+          <option value="texto-extra">
+          Extra grande
+          </option>
+
+        </select>
+
+
+
+    <hr>
+
+
+
+    <label>
+    👁 Modo Accesible
+    </label>
+
+
+    <button id="modoDaltonismo">
+    Activar
+    </button>
+
+
+    </div>
+
+
+        <div class="container text-center mt-5">
+            <h1 class="fs-1 display-4 fw-bold">¡APRENDE CON NOSOTROS!</h1>
+            <button id="mi-boton" class="btn btn-animado btn-lg px-5 rounded-pill mt-4 shadow position-relative">
+            <span></span>
+            <span class="position-relative" style="z-index: 1;">¡VAMOS!</span>
+            </button>
+        </div>
+  </header>
+
+<!-- Cuadro progreso -->
+<section id="seccion-progreso" class="progreso-section d-none">
+  <div class="container">
+    <div class="progreso-card">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+
+          <h2 class="mb-3">Mi progreso</h2>
+          <p class="progreso-texto" id="textoProgreso">
+            Has completado <strong>0 de 0 pasos</strong>
+          </p>
+
+          <div class="progress-bar-contenedor">
+            <div class="progress-bar-relleno" id="barraProgreso" style="width: 0%;">
+              0%
+            </div>
+          </div>
+
+          <p class="progreso-mensaje mb-0" id="mensajeProgreso">
+            Todavía no comenzaste ningún tutorial.
+          </p>
+        </div>
+
+        <div class="col-md-4 text-center mt-4 mt-md-0">
+          <a href="#" id="btn-continuar" class="btn progreso-btn">Continuar aprendiendo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTA -->
+<div id="customAlert" class="custom-alert hidden">
+  <div class="alert-box">
+    <p>🎉 ¡Completaste todos los tutoriales!</p>
+    <button onclick="cerrarAlert()">Aceptar</button>
+  </div>
+</div>
+
+<!-- Sección Nosotros -->
+
+<section class="nosotros py-5 bg-purple">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Ventana -->
+      <div class="col-md-6 mb-4 mb-md-0 d-flex justify-content-center">
+        <div class="custom-window shadow">
+          <div class="custom-window-header d-flex justify-content-between align-items-center px-3">
+            <div class="d-flex gap-2">
+              <span class="circle red"></span>
+              <span class="circle yellow"></span>
+              <span class="circle green"></span>
+            </div>
+            <span class="text-white fw-bold">X</span>
+          </div>
+          <div class="custom-window-body text-white text-center px-4 py-5">
+            <p class="mb-0">El futuro llega más rápido gracias a la tecnología.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Texto a la derecha -->
+      <div class="col-md-6">
+        <h2 class="fs-1 fw-bold">¿QUÉ APRENDERÁS EN ESTE SITIO?</h2>
+        <p class="fs-3">
+          Adquirirás las habilidades necesarias para utilizar las tecnologías actuales, 
+          permitiéndote convertir en realidad aquello que hoy parece inalcanzable. 
+          El ámbito de la tecnología y las redes es vasto, y estamos aquí para resolver tus dudas 
+          y guiarte en un aprendizaje seguro y confiable.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Sección Cursos -->
+ <section id="cursos" class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <a href="/tutoriales/redes" class="card text-center h-100 text-decoration-none">
+          <img src="/images/redes-sociales.png" class="card-img-top logos" alt="Redes Sociales">
+          <div class="card-body">
+            <h5 class="card-title fs-4">REDES SOCIALES</h5>
+            <p class="card-text fs-5">Experimenta el mundo de las redes y aprendé paso a paso con tutoriales dinámicos.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="/tutoriales/administrativos" class="card text-center h-100 text-decoration-none">
+          <img src="/images/documentos.png" class="card-img-top logos" alt="Trámites Administrativos">
+          <div class="card-body">
+            <h5 class="card-title fs-4">TRÁMITES ADMINISTRATIVOS</h5>
+            <p class="card-text fs-5">Guías dinámicas para resolver trámites de forma más simple y acompañada.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-md-4">
+        <a href="/tutoriales/bancarios" class="card text-center h-100 text-decoration-none">
+          <img src="/images/transaccion-monetaria.png" class="card-img-top logos" alt="Trámites Bancarios">
+          <div class="card-body">
+            <h5 class="card-title fs-4">TRÁMITES BANCARIOS/FINANCIEROS</h5>
+            <p class="card-text fs-5">Aprendé a realizar operaciones bancarias y financieras con mayor seguridad.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sección Simulador de Transferencias -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            
+            <!-- Columna de texto -->
+            <div class="col-md-6">
+                <div class="d-flex align-items-center mb-2">
+                    <span class="arrow-right me-3"></span>
+                    <a href="https://www.mayoresactivos.com.ar/SimuladorbnaMASTransferencias" class="link-camuflado"><h2 class="fw-bold">SIMULADORES</h2></a>
+                </div>
+                <p class="fs-3">Herramientas para practicar operaciones bancarias sin riesgo.</p>
+                <p class="fs-3"> Haciendo click en la palabra "SIMULADORES" podra redirigirte a la pagina donde podras aprender a realizar transferencias bancarias en linea.
+                </p>
+            </div>
+            
+            <!-- Columna de imágenes -->
+            <div class="col-md-6 d-flex justify-content-center gap-3">
+                <img src="images/Celular1.jpg" class="img-fluid rounded" style="max-width: 35%;">
+                <img src="images/Celular2.jpeg" class="img-fluid rounded" style="max-width: 35%;">
+            </div>
+        
+        </div>
+    </div>
+</section>
+
+
+    <!-- Sección Quiénes Somos -->
+    <section id="somos" class="py-5 section-grande">
+        <div class="container">
+            <h2 class="fs-1 text-center fw-bold">¿Quiénes somos?</h2>
+            <p class="fs-3 text-center">Estas páginas brindan una serie de recursos diseñados para facilitar la vida en el entorno digital, ayudando a los usuarios a realizar de manera autónoma y segura tareas como transferencias, la gestión de redes sociales y la realización de trámites administrativos en línea.</p>
+        </div>
+    </section>
+
+    <!-- Sección Integrantes -->
+    <section class="fs-4 py-5 bg-purple">
+        <div class="container">
+            <h2 class="fs-1 text-center fw-bold mb-5">Integrantes</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-6 col-md-3 text-center">
+                    <img src="images/fotoyo2.jpg" class="img-fluid img-uniforme rounded-circle mb-2 w-50" alt="Francisco">
+                    <p class="fw-bold">Francisco</p>
+                    <p class="text-muted">Programador</p>
+                </div>
+                <div class="col-6 col-md-3 text-center">
+                    <img src="images/fotoAnto.jpeg" class="img-fluid img-uniforme rounded-circle mb-2 w-50" alt="Antonella">
+                    <p class="fw-bold">Antonella</p>
+                    <p class="text-muted">Scrum Master</p>
+                </div>
+                <div class="col-6 col-md-3 text-center">
+                    <img src="images/fotoJaz.jpg" class="img-fluid img-uniforme rounded-circle mb-2 w-50" alt="Jazmín">
+                    <p class="fw-bold">Jazmín</p>
+                    <p class="text-muted">Diseñadora UX/UI</p>
+                </div>
+                <div class="col-6 col-md-3 text-center">
+                    <img src="images/FotoLu.jpg" class="img-fluid img-uniforme rounded-circle mb-2 w-50" alt="Lucila">
+                    <p class="fw-bold">Lucila</p>
+                    <p class="text-muted">Programadora</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Pie de Página -->
+<footer class="bg-secondary text-dark py-5">
+  <div class="container">
+    <div class="row text-center text-md-start align-items-start">
+
+      <!-- TEXTO -->
+      <div class="col-md-3 mb-4">
+        <h5>¡Aquí nos podés encontrar! 📍</h5>
+        <p>Este espacio es para que te acerques a despejar dudas</p>
+      </div>
+
+      <!-- MAPA -->
+      <div class="col-md-3 mb-4">
+        <div class="ratio ratio-4x3 rounded shadow">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.0541038773235!2d-64.18963992591799!3d-31.412635396067238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x943298789b459673%3A0x882d3d38b203d4f!2sEspacios%20Mujeres%20Tec!5e0!3m2!1ses!2sar!4v1750975172042!5m2!1ses!2sar"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- FORMULARIO DE EMAIL -->
+      <div class="col-md-3 mb-4">
+        <h5>¡Contactanos!</h5>
+        <p>Mandanos tu duda por Gmail</p>
+        <p>📩 Techiefour@gmail.com</p>
+      </div>
+
+      <!-- WHATSAPP -->
+      <div class="col-md-3 mb-4">
+        <h5>¿Preferís WhatsApp?</h5>
+        <p>También podés contactarnos por aquí:</p>
+        <a href="https://wa.me/5493512345678" target="_blank" class="btn btn-success w-100">
+          <i class="fa fa-whatsapp me-2"></i>+54 9 351 234-5678
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Pie final -->
+    <p class="text-center mt-4 mb-0">TECHIE &copy; 2024 Cervantes, Córdoba, Argentina</p>
+  </div>
+
+</footer>
+
+    <!-- Bootstrap y JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/javascript.js"></script>
+
+
+  <!-- Modal de Bootstrap -->
+  <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 shadow">
+        <div class="modal-header">
+          <h5 class="fs-3 modal-title" id="videoModalLabel">BIENVENIDO A TECHIE 🎥 CON ESTE VIDEO EXPLICATIVO PODRAS APRENDER A USAR NUESTRA WEB 😄</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-center">
+          <!-- Video de YouTube -->
+          <div class="ratio ratio-16x9">
+            <iframe id="introVideo"
+                    src="https://www.youtube.com/embed/RQYY_x-rYt4?si=2dBN-7cO30Wabtlb"
+                    title="Video explicativo"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+ <!-- Botón flotante (opcional) -->
+  <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+  <a href="https://api.whatsapp.com/send?phone=5195508107&text=Hola%21%20Quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20Varela%202." class="float text-decoration-none" target="_blank">
+  <i class="fa fa-whatsapp my-float"></i>
+  </a> -->
+
+  <!-- chat assistant flotante -->
+
+  <!-- CHAT FLOTANTE -->
+
+  <div class="chat-wrapper" id="chatWrapper" style="display: none;">
+    <div class="chat-box" style="display: none;">
+
+      <!-- HEADER -->
+      <div class="assistant-header">
+        <h1 class="h1Asist">Asistente Techie</h1>
+        <p>🟢 En línea ahora</p>
+      </div>
+
+      <!-- HISTORIAL -->
+      <div id="chatHistory" class="chat-history">
+        <div class="message assistant">
+          ¡Hola! 👋 Bienvenido. ¿En qué puedo ayudarte hoy?
+        </div>
+      </div>
+
+      <!-- CONTROLES -->
+      <div class="assistant-controls">
+        <button id="voiceBtn" type="button">🎤</button>
+        <input type="text" id="userInput" placeholder="Escribí tu pregunta...">
+        <button id="sendBtn" type="button">➤</button>
+      </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE -->
+    <button class="toggle-btn">💬</button>
+  </div>
+
+<script src="/js/assistant.js"></script>
+<!-- -->
+
+
+
+<script>
+fetch('/usuario')
+  .then(res => res.json())
+  .then(data => {
+    const contenedor = document.getElementById("usuario-menu");
+    const seccionProgreso = document.getElementById("seccion-progreso");
+    const chatWrapper = document.getElementById("chatWrapper");
+
+    if (data.usuario) {
+
+      chatWrapper.style.display = "block";
+
+      const nombre =
+        data.usuario.charAt(0).toUpperCase() +
+        data.usuario.slice(1).toLowerCase();
+
+     let html = `
+  <span class="me-2 fw-bold">Hola ${nombre} 👋</span>
+  
+`;
+
+if (data.rol === "admin") {
+  html += `<a class="btn btn-primary btn-sm" href="/admin">Admin</a>`;
+}
+
+html += `<a class="btn-logout" href="/logout"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAABMklEQVR4nO3aMU4DMRCF4R8KWiRofRHEwWi3gcBNOEEaxAEoAhR0tCzXcGTJkdAqGzyJgt4MftKUluaTd9drywBnwAPwDWSRGoFF7a059wKNz9WdBTLWQVfo5PrHzDRno1dLtvbVIUdO7hCx5A4Ry00USMlAEIgpHXLEPAJL4Nw7ZFV7erFgFCEJ+Kx9FdSFV8heGFXIFPP6G0YZYsKoQ7ZhLnEKacJ4gUwxb1OMJ8hOjDfILOYQyAnwLnBstDoUclpfPPeQMI+W1Gc4O4KkXWuJF0iKsCCmlv8tdUhq/Z1XhiTLnkQVkiJsrFKUre5HlMOHZ+ApwnHQXumQP8gQATJY+1KF5A4RS+4QseR/CxnrgHKRRe1SzZdl0ELgOGeubi2QcrmrYDYzo1BlJgqi+eLZGpxxkbG1iCU0AAAAAElFTkSuQmCC" alt="salir" class="logout-icon">
+
+  Salir </a>`;
+
+contenedor.innerHTML = html;
+
+      seccionProgreso.classList.remove("d-none");
+
+      fetch('/progreso')
+        .then(res => res.json())
+        .then(progreso => {
+          document.getElementById("textoProgreso").innerHTML =
+            `Has completado <strong>${progreso.completados} de ${progreso.total} pasos</strong>`;
+
+          document.getElementById("barraProgreso").style.width = progreso.porcentaje + "%";
+          document.getElementById("barraProgreso").textContent = progreso.porcentaje + "%";
+
+          let mensaje = "";
+
+          if (progreso.porcentaje === 100) {
+            mensaje = "¡Felicitaciones! Completaste todo el recorrido 🎉";
+          } else if (progreso.porcentaje >= 70) {
+            mensaje = "¡Excelente! Ya casi terminás 🚀";
+          } else if (progreso.porcentaje >= 40) {
+            mensaje = "¡Vas muy bien! Seguí así 💪";
+          } else if (progreso.porcentaje > 0) {
+            mensaje = "Ya comenzaste tu recorrido en Techie 💜";
+          } else {
+            mensaje = "Todavía no comenzaste ningún tutorial.";
+          }
+
+          document.getElementById("mensajeProgreso").textContent = mensaje;
+        })
+        .catch(error => {
+          console.error("Error al obtener progreso:", error);
+        });
+
+    } else {
+      
+      chatWrapper.style.display = "none";
+
+      contenedor.innerHTML = `
+        <a class="btn-login" href="/login">Iniciar sesión</a>
+        <a class="btn-register" href="/registro">Registrarse</a>
+      `;
+
+      seccionProgreso.classList.add("d-none");
+    }
+  })
+  .catch(error => {
+    console.error("Error al obtener usuario:", error);
+  });
+
+</script>
+
+
+<!----<div id="customAlert" class="custom-alert hidden">
+  <div class="alert-box">
+    <p>🎉 ¡Completaste todos los tutoriales!</p>
+    <button onclick="cerrarAlert()">Aceptar</button>
+  </div>
+</div>--->
+
+
+<script src="/js/videoModal.js"></script>
+<script src="/js/accesibilidad.js"></script>
+
+</body>
+</html>
+
+
+
+    
