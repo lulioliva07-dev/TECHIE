@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administrador - Techie</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/accesibilidad.css">
+
+</head>
+<body>
+
+
+<div class="container">
+  <div class="admin">
+      <h1>Panel de Administrador</h1>
+
+    <div>
+      <a class="btn" href="/">
+        Inicio
+      </a>
+
+      <a class="btn2" href="/logout">
+        Cerrar sesión
+      </a>
+    </div>
+  </div>
+
+    <p class="parrafo1">Bienvenidos al panel de administración de Techie.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Agregar tutorial</h3>
+        <p>Crear nuevos tutoriales para la plataforma.</p>
+        <a href="/admin/tutoriales/nuevo">Ir</a>
+      </div>
+
+      <div class="card">
+        <h3>Editar tutoriales</h3>
+        <p>Modificar títulos, pasos y contenido.</p>
+        <a href="/admin/tutoriales">Ir</a>
+      </div>
+
+      <div class="card">
+        <h3>Administrar videos</h3>
+        <p>Agregar o cambiar videos.</p>
+        <a href="#">Próximamente</a>
+      </div>
+
+      <div class="card">
+        <h3>Ver usuarios</h3>
+        <p>Más adelante vas a poder ver el avance de los usuarios.</p>
+        <a href="/admin/usuarios">Ir</a>
+      </div>
+
+      <!-- 🔥 ESTA VA ACÁ -->
+      <div class="card">
+        <h3>Registros incompletos</h3>
+        <p>Ver usuarios que no terminaron el registro.</p>
+        <a href="/admin/abandono">Ir</a>
+      </div>
+
+      <div class="card">
+        <h3>Panel de resultados</h3>
+        <p>Qué tutoriales se terminan, pasos difíciles, gráficos y datos en CSV.</p>
+        <a href="/admin/graficos">Ver resultados</a>
+      </div>
+
+    </div>
+</div>
+
+
+  <script src="/js/accesibilidad.js"></script>
+</body>
+
+
+
+
+</html>
