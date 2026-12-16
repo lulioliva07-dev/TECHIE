@@ -1,11 +1,4 @@
-// ===============================
-// TELEMETRÍA DE APRENDIZAJE - TECHIE
-// Mide, por cada paso visitado:
-//  - segundos activos (solo cuenta con la pestaña visible)
-//  - veces que el usuario tocó "← Anterior"
-//  - veces que activó "Escuchar este paso"
-// y lo envía una sola vez al salir del paso.
-// ===============================
+
 (function () {
   const script = document.currentScript;
   const tutorialId = parseInt(script.dataset.tutorial, 10);
@@ -38,7 +31,7 @@
 
     const segundos = Math.round(acumuladoMs / 1000);
 
-    // Una recarga instantánea sin ninguna interacción no aporta información.
+    
     if (segundos < 1 && retrocesos === 0 && escuchado === 0) return;
 
     enviado = true;
@@ -69,7 +62,7 @@
     }).catch(() => {});
   }
 
-  // Disponible para el botón "Finalizar", que no cambia de página.
+  
   window.telemetriaEnviar = enviar;
 
   document.addEventListener("visibilitychange", () => {
@@ -87,7 +80,7 @@
 
   window.addEventListener("pagehide", enviar);
 
-  // Si el navegador restaura la página desde caché (botón atrás), se empieza de cero.
+  
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) reiniciar();
   });
