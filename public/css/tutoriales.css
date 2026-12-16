@@ -1,6 +1,4 @@
-/* ==========================
-   CONFIGURACIÓN GENERAL
-========================== */
+/* CONFIGURACIÓN GENERAL */
 
 * {
   margin: 0;
@@ -14,9 +12,7 @@ body {
   padding: 30px;
 }
 
-/* ==========================
-   CONTENEDOR
-========================== */
+/* CONTENEDOR */
 
 .container {
   max-width: 900px;
@@ -27,9 +23,7 @@ body {
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
 }
 
-/* ==========================
-   TÍTULO
-========================== */
+/* TÍTULO */
 
 h1 {
   color: #691583;
@@ -37,9 +31,7 @@ h1 {
   text-align: center;
 }
 
-/* ==========================
-   FORMULARIO
-========================== */
+/* FORMULARIO */
 
 form {
   display: flex;
@@ -53,9 +45,7 @@ form label {
   margin-top: 8px;
 }
 
-/* ==========================
-   INPUTS
-========================== */
+/* INPUTS */
 
 form input,
 form textarea,
@@ -82,9 +72,7 @@ form select:focus {
   box-shadow: 0 0 0 3px rgba(105, 21, 131, 0.15);
 }
 
-/* ==========================
-   BOTÓN
-========================== */
+/*  BOTÓN */
 
 .btn-guardar {
   margin-top: 20px;
@@ -104,9 +92,7 @@ form select:focus {
   color: #691583;
 }
 
-/* ==========================
-   BOTÓN VOLVER
-========================== */
+/* BOTÓN VOLVER */
 
 .btn-volver {
   display: inline-block;
@@ -140,9 +126,7 @@ form textarea::placeholder {
 }
 
 
-/* ==========================
-   RESPONSIVE
-========================== */
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
   .container {
