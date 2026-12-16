@@ -1,0 +1,262 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.login-page {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.65), rgba(218, 168, 235, 0.65)),
+    url('/images/ttt.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+
+.login-card {
+  width: 80%;
+  max-width: 460px;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 20px 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.login-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 14px;
+}
+
+.login-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f1f1f;
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  font-size: 1.1rem;
+  color: #2f2f2f;
+  margin-bottom: 0;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.custom-input {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  padding: 12px 14px;
+  font-size: 1rem;
+  box-shadow: none;
+}
+
+.custom-input:focus {
+  border-color: #691583;
+  box-shadow: 0 0 0 0.15rem rgba(105, 21, 131, 0.15);
+}
+
+.login-btn {
+  font-size: 1.30rem;
+  margin-top: 12px;
+  background: transparent;
+  border: 1px solid #691583;
+  color: #691583;
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #691583;
+  color: white;
+}
+
+.prev{
+  background-color: transparent;
+  margin-top: 10px;
+  font-size: 1.20rem;
+  border:2px solid #000;
+  color:#000;
+  border-radius:12px;
+  padding:14px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+
+.prev:hover{
+  background-color:#000;
+  color:#fff;
+}
+
+.register-text {
+  color: #222;
+  font-size: 1.30rem;
+}
+
+.register-link {
+  color: #691583;
+  font-size: 1.30rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+
+.back-link {
+  color: #222;
+  text-decoration: none;
+  font-size: 1.30rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+.forgot-link{
+  color: #691583;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.forgot-link:hover{
+  text-decoration: underline;
+}
+
+.mensaje-error {
+  background: #ffe5e5;
+  color: #b30000;
+  border: 1px solid #ffb3b3;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+small{
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ==========================================
+   BOTÓN MOSTRAR CONTRASEÑA
+========================================== */
+
+.btn-password{
+
+    background: #9b79bf;
+    border: 2px solid #9b79bf;
+    color: white;
+
+    min-width: 55px;
+
+    transition: .3s;
+
+}
+
+.btn-password:hover{
+
+    background: #691583;
+    border-color: #691583;
+    color: white;
+
+}
+
+.btn-password:focus{
+
+    box-shadow: 0 0 0 .2rem rgba(105,21,131,.25);
+
+}
+
+.btn-password i{
+
+    font-size: 1.2rem;
+
+}
+
+
+
+/*************************************************/
+
+.edad-box{
+  text-align:center;
+  font-size:1.6rem;
+  font-weight:700;
+  color:#691583;
+  margin-bottom:10px;
+}
+
+.form-range{
+  height:8px;
+  padding: 13px;
+}
+
+.form-range::-webkit-slider-thumb{
+  width:22px;
+  height:22px;
+  cursor:pointer;
+}
+
+
+.step{
+display:none;
+animation: fade .4s ease;
+}
+
+.step.active{
+display:block;
+}
+
+.form-select{
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1.30rem;
+  box-shadow: none;
+}
+
+.form-select:focus{
+  border-color:#691583;
+  box-shadow:0 0 0 0.15rem rgba(105,21,131,.15);
+}
+
+
+@keyframes fade{
+from{opacity:0; transform:translateX(20px);}
+to{opacity:1; transform:translateX(0);}
+}
+
+.mensaje-error-step{
+  background:#fff3cd;
+  color:#856404;
+  border:2px solid #ffe08a;
+  border-radius:12px;
+  padding:12px;
+  margin-top:8px;
+  font-size:1rem;
+  font-weight:600;
+  text-align:center;
+}
+
+.is-invalid{
+  border:2px solid #dc3545 !important;
+}
+
+#login-extra {
+  transition: 0.3s;
+}

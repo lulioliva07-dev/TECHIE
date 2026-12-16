@@ -1,0 +1,165 @@
+/* Encuestas y botones de feedback dentro de los tutoriales.
+   Botones grandes y con buen contraste para personas mayores. */
+
+.encuesta {
+  background: #fbf7ff;
+  border: 2px solid #d9c9f0;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.encuesta h3 {
+  margin: 0 0 6px;
+  color: #4b2a8a;
+  font-size: 1.4rem;
+}
+
+.encuesta-sub {
+  margin: 0 0 18px;
+  color: #333;
+  font-size: 1.05rem;
+}
+
+.encuesta fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 22px;
+}
+
+.encuesta legend {
+  font-weight: bold;
+  font-size: 1.15rem;
+  color: #222;
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.escala {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.opcion {
+  flex: 1 1 110px;
+  min-height: 64px;
+  padding: 10px 8px;
+  border: 2px solid #b9a3dd;
+  border-radius: 14px;
+  background: #fff;
+  color: #222;
+  font-size: 1.05rem;
+  font-family: inherit;
+  cursor: pointer;
+  line-height: 1.25;
+}
+
+.opcion .emoji {
+  display: block;
+  font-size: 1.7rem;
+}
+
+.opcion small {
+  display: block;
+  color: #444;
+  font-size: .85rem;
+}
+
+.opcion:hover {
+  background: #f0e8fb;
+}
+
+.opcion:focus-visible,
+.btn-feedback:focus-visible,
+.encuesta textarea:focus-visible {
+  outline: 4px solid #1f6feb;
+  outline-offset: 2px;
+}
+
+.opcion[aria-pressed="true"] {
+  background: #6f42c1;
+  border-color: #4b2a8a;
+  color: #fff;
+}
+
+.opcion[aria-pressed="true"] small {
+  color: #fff;
+}
+
+.encuesta textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 90px;
+  padding: 12px;
+  border: 2px solid #b9a3dd;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-family: inherit;
+}
+
+.encuesta button[disabled] {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.encuesta-estado {
+  margin: 10px 0 0;
+  min-height: 1.4em;
+  color: #8a1f1f;
+}
+
+.encuesta-gracias {
+  font-size: 1.2rem;
+  color: #1d6b32;
+  font-weight: bold;
+  margin: 0;
+}
+
+.btn-omitir {
+  background: none;
+  border: 0;
+  color: #4b2a8a;
+  text-decoration: underline;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 8px 0 0;
+  font-family: inherit;
+}
+
+/* Botón "No entendí este paso" */
+.ayuda-paso {
+  margin: 22px 0 6px;
+}
+
+.btn-feedback {
+  min-height: 56px;
+  padding: 12px 20px;
+  border: 2px solid #c2410c;
+  border-radius: 14px;
+  background: #fff7ed;
+  color: #7c2d12;
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-feedback:hover:not([disabled]) {
+  background: #ffedd5;
+}
+
+.btn-feedback[disabled] {
+  opacity: .6;
+  cursor: default;
+}
+
+.aviso-feedback {
+  margin: 10px 0 0;
+  font-size: 1.05rem;
+  color: #1d4e89;
+}
+
+[hidden] {
+  display: none !important;
+}

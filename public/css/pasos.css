@@ -1,0 +1,98 @@
+              body {
+                font-family: Arial, sans-serif;
+                background: #d1d1d1;
+                padding: 30px;
+              }
+
+              .container {
+                max-width: 1000px;
+                margin: auto;
+                background: white;
+                padding: 30px;
+                border-radius: 14px;
+                box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+              }
+
+              h1 {
+                color: #1f3c88;
+              }
+
+              .btn {
+                display: inline-block;
+                text-decoration: none;
+                background: #c41515;
+                color: white;
+                border: 1px solid;
+                padding: 14px 15px;
+                border-radius: 8px;
+                margin-right: 10px;
+                cursor: pointer;
+              }
+
+              .btn:hover {
+                background: #e0e0e2;
+              }
+
+              table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+              }
+
+              th, td {
+                padding: 12px;
+                border-bottom: 1px solid #ddd;
+                text-align: left;
+                vertical-align: top;
+              }
+
+              th {
+                background: #bd9ff5;
+                color: #ffffff;
+              }
+
+/******************************************************/
+
+          .container2 {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+          }
+
+          h1 {
+            color: #691583;
+          }
+
+          label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+          }
+
+          input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+          }
+
+          button, a.btn {
+            margin-top: 20px;
+            background: #ffffff;
+            color: rgb(14, 4, 4);
+            border: 1px solid #691583;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+          }
+
+          button:hover, a.btn:hover {
+            background: #d6c4e9;
+          }

@@ -1,0 +1,155 @@
+/* ==========================
+   CONFIGURACIÓN GENERAL
+========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  padding: 30px;
+}
+
+/* ==========================
+   CONTENEDOR
+========================== */
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================
+   TÍTULO
+========================== */
+
+h1 {
+  color: #691583;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* ==========================
+   FORMULARIO
+========================== */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+form label {
+  color: #691583;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+/* ==========================
+   INPUTS
+========================== */
+
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid #d6c4e9;
+  border-radius: 10px;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+form textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+  outline: none;
+  border-color: #691583;
+  box-shadow: 0 0 0 3px rgba(105, 21, 131, 0.15);
+}
+
+/* ==========================
+   BOTÓN
+========================== */
+
+.btn-guardar {
+  margin-top: 20px;
+  background: #691583;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-guardar:hover {
+  background: #d6c4e9;
+  color: #691583;
+}
+
+/* ==========================
+   BOTÓN VOLVER
+========================== */
+
+.btn-volver {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+  background: #691583;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn-volver:hover {
+  background: #6f42c1;
+  color: #ffff;
+}
+
+form input,
+form textarea,
+form select {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  color: #9b9b9b;
+}
+
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+}
