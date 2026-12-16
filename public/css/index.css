@@ -58,9 +58,6 @@ body, * {
 /* ===== NAVBAR ===== */
 
 .navbar {
-  /* Fusionado: se unificaron las dos definiciones previas de .navbar.
-     Se mantiene overflow visible y el fondo blanco de la primera,
-     y el padding flexible y flex-wrap de la segunda. */
   min-height: 90px;
   overflow: visible !important;
   display: flex;
@@ -130,9 +127,6 @@ nav ul li a:not(.btn-login):not(.btn-register) {
 /* ===== MENÚ DE USUARIO (login / register / logout) ===== */
 
 #usuario-menu {
-  /* Fusionado: se unificaron las dos definiciones previas de #usuario-menu.
-     Se mantiene gap, align-items y margin-left de la primera,
-     y flex-wrap + justify-content de la segunda. */
   display: flex;
   gap: 12px;
   align-items: center;
@@ -149,9 +143,6 @@ nav ul li a:not(.btn-login):not(.btn-register) {
 
 .btn-login,
 .btn-register {
-  /* Fusionado: se unificaron las dos definiciones.
-     Se usa height: auto + min-height (más flexible y responsivo)
-     y font-size: 1rem de la segunda definición. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -196,10 +187,10 @@ nav ul li a:not(.btn-login):not(.btn-register) {
   align-items: center;
   justify-content: center;
 
-  min-height: 36px;      /* antes 42px */
-  padding: 6px 12px;     /* más chico */
+  min-height: 36px;     
+  padding: 6px 12px;     
 
-  font-size: 0.90rem;    /* texto más pequeño */
+  font-size: 0.90rem;   
   font-weight: 600;
 
   border-radius: 8px;
@@ -251,8 +242,6 @@ nav ul li a:not(.btn-login):not(.btn-register) {
   transform: scale(1.1);
 }
 
-/* .chat-box — parte 1: posición y estructura visual */
-/* .chat-box — parte 2: estado inicial para la animación de entrada (.activo la activa) */
 .chat-box {
   position: absolute;
   bottom: 70px;
