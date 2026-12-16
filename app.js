@@ -28,9 +28,9 @@ const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`;
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-// =========================
+
 // CONFIGURACIÓN MAIL
-// =========================
+
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
@@ -39,9 +39,9 @@ const transporter = nodemailer.createTransport({
   }
 });
 
-// =========================
+
 // BASE DE DATOS
-// =======================
+
 
 
 
@@ -147,9 +147,9 @@ db.run(`
 
 });
 
-// =========================
+
 // MIDDLEWARES
-// =========================
+
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
@@ -175,9 +175,8 @@ app.use((req, res, next) => {
 app.use(express.static(path.join(__dirname, "public")));
 
 
-// =========================
+
 // PROGRESO REGISTRO
-// =========================
 
 // Crear tabla
 db.run(`
@@ -208,9 +207,9 @@ db.run(`ALTER TABLE progreso_registro ADD COLUMN ubicacion TEXT`, () => { });
 const { v4: uuidv4 } = require('uuid');
 
 
-// =========================
+
 // INICIAR REGISTRO
-// =========================
+
 
 app.post('/iniciar-registro', (req, res) => {
   const usuarioTempId = uuidv4();
@@ -226,9 +225,9 @@ app.post('/iniciar-registro', (req, res) => {
   );
 });
 
-// =========================
+
 // GUARDAR PASO
-// =========================
+
 
 app.post('/guardar-paso-registro', async (req, res) => {
   const {
@@ -302,9 +301,9 @@ app.post('/guardar-paso-registro', async (req, res) => {
 
 
 
-// =========================
+
 // FINALIZAR REGISTRO
-// =========================
+
 
 app.post('/registro-completo', (req, res) => {
   const { usuarioTempId } = req.body;
@@ -326,7 +325,7 @@ app.post('/registro-completo', (req, res) => {
         return res.status(404).send("Usuario no encontrado");
       }
 
-      // 🔥 INSERTAR USUARIO FINAL
+    
 
       const nombreCapitalizado = row.nombre
         .trim()
@@ -362,7 +361,7 @@ app.post('/registro-completo', (req, res) => {
           }
 
 
-          // 🔥 CREAR SESIÓN AUTOMÁTICA
+          
           req.session.usuario = {
             id: this.lastID,
             nombre: nombreCapitalizado,
@@ -375,7 +374,7 @@ app.post('/registro-completo', (req, res) => {
 
 
 
-          // 🔥 GUARDAR SESIÓN ANTES DE RESPONDER
+          
           req.session.save((err)=>{
 
             if(err){
@@ -416,9 +415,9 @@ app.get("/ver-registros-temp", (req, res) => {
 });
 
 
-// =========================
+
 // VER ABANDONO
-// =========================
+
 
 app.get('/abandono-registro', (req, res) => {
   db.all(
@@ -431,9 +430,9 @@ app.get('/abandono-registro', (req, res) => {
 });
 
 
-// =========================
+
 // DATOS DE PROGRESO
-// =========================
+
 
 const TUTORIALES = {
   administrativos: {
@@ -452,9 +451,9 @@ const TUTORIALES = {
   }
 };
 
-// =========================
+
 // HELPERS
-// =========================
+
 function verificarSesion(req, res, next) {
   if (req.session && req.session.usuario) {
     return next();
@@ -477,9 +476,9 @@ function esEmailValido(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// =========================
+
 // RUTAS PRINCIPALES
-// =========================
+
 app.get("/", (req, res) => {
   enviarArchivo(res, "index.html");
 });
@@ -497,9 +496,9 @@ app.get("/sitiosoficiales", (req, res) => {
 });
 
 
-// =========================
+
 // ASSISTANT
-// =========================
+
 app.get("/assistant", verificarSesion, (req, res) => {
   enviarArchivo(res, "assistant.html");
 });
@@ -563,9 +562,9 @@ debés entender a qué tema se refiere según el historial.
   }
 });
 
-// =========================
+
 // ADMINISTRADOR
-// =========================
+
 app.get("/admin", verificarSesion, verificarAdmin, (req, res) => {
   enviarArchivo(res, "admin.html");
 });
@@ -1210,11 +1209,8 @@ app.get('/admin/abandono', verificarSesion, verificarAdmin, (req, res) => {
 require("./feedback")(app, db, { verificarSesion, verificarAdmin });
 
 
-////////////////////////////
-
-// =========================
 // TUTORIALES DINÁMICOS (USUARIO)
-// =========================
+
 
 
 
@@ -1368,9 +1364,9 @@ app.get("/tutoriales/:categoria", verificarSesion, (req, res) => {
 
 
 
-// =========================
+
 // REGISTRO
-// =========================
+
 
 
 
@@ -1419,9 +1415,9 @@ app.post("/registro", (req, res) => {
   });
 });
 
-// =========================
+
 // LOGIN
-// =========================
+
 
 app.post("/login", (req, res) => {
   const { email, password } = req.body;
@@ -1481,9 +1477,9 @@ app.get("/mi-config", (req, res) => {
   });
 });
 
-// =========================
+
 // PANEL / USUARIO / LOGOUT
-// =========================
+
 
 
 app.get("/panel", verificarSesion, (req, res) => {
@@ -1517,9 +1513,9 @@ app.get("/logout", (req, res) => {
   });
 });
 
-// =========================
+
 // RECUPERAR CONTRASEÑA
-// =========================
+
 
 
 app.get("/recuperar", (req, res) => {
@@ -1658,9 +1654,9 @@ app.get("/password-cambiada", (req, res) => {
   enviarArchivo(res, "password-cambiada.html");
 });
 
-// =========================
+
 // PROGRESO
-// =========================
+
 
 
 app.post("/guardar-progreso", (req, res) => {
@@ -1825,9 +1821,9 @@ app.get("/mi-ultimo-progreso", (req, res) => {
 
 
 
-// =========================
+
 // INICIAR SERVIDOR
-// =========================
+
 
 
 app.get("/tutorial-dinamico/:tutorialId/paso/:numero", verificarSesion, (req, res) => {
