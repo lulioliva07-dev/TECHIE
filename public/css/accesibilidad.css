@@ -1,0 +1,264 @@
+/* =====================================
+   TAMAÑO DE TEXTO GLOBAL
+===================================== */
+
+html.texto-normal {
+  --factor-texto: 1;
+}
+
+html.texto-grande {
+  --factor-texto: 1.10;
+}
+
+html.texto-extra {
+  --factor-texto: 1.20;
+}
+
+
+
+/* =====================================
+   APLICAR SOLO CUANDO CAMBIA
+===================================== */
+
+html.texto-grande body,
+html.texto-extra body {
+
+  font-size: calc(100% * var(--factor-texto));
+
+}
+
+
+
+html.texto-grande p,
+html.texto-extra p,
+
+html.texto-grande label,
+html.texto-extra label,
+
+html.texto-grande .nav-link,
+html.texto-extra .nav-link,
+
+html.texto-grande .btn,
+html.texto-extra .btn,
+
+html.texto-grande .form-control,
+html.texto-extra .form-control,
+
+html.texto-grande .form-select,
+html.texto-extra .form-select {
+
+  font-size: calc(100% * var(--factor-texto));
+
+}
+
+
+html.modo-daltonismo body {
+
+  filter:
+  contrast(1.25)
+  saturate(0.65);
+
+}
+
+html.modo-daltonismo .btn{
+  border:2px solid #000;
+}
+
+html.texto-grande .btn-accesibilidad,
+html.texto-extra .btn-accesibilidad{
+
+    font-size: calc(100% * var(--factor-texto));
+
+    min-height: 42px;
+
+    padding: .6em 1em;
+
+}
+
+/* =====================================
+   REGISTRO
+===================================== */
+
+.login-card {
+
+  font-size: calc(1rem * var(--factor-texto, 1));
+
+}
+
+
+.login-card * {
+
+  font-size: inherit;
+
+}
+
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+html.texto-grande .navbar,
+html.texto-extra .navbar {
+
+  flex-wrap: wrap;
+
+}
+
+
+html.texto-grande .navbar-nav,
+html.texto-extra .navbar-nav {
+
+  flex-wrap: wrap;
+
+}
+
+
+html.texto-grande .nav-link,
+html.texto-extra .nav-link {
+
+  white-space: nowrap;
+
+}
+
+
+
+/* =====================================
+   MENÚ USUARIO
+===================================== */
+
+html.texto-grande #usuario-menu,
+html.texto-extra #usuario-menu {
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+
+}
+
+
+
+/* =====================================
+   BOTONES
+===================================== */
+
+html.texto-grande .btn,
+html.texto-extra .btn {
+
+  height: auto;
+
+  min-height: 42px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  white-space: normal;
+
+}
+
+
+/**********************************************/
+
+.panel-accesibilidad{
+
+position:fixed;
+
+top:80px;
+right:20px;
+
+background:white;
+
+padding:20px;
+
+border-radius:15px;
+
+box-shadow:0 5px 20px #0003;
+
+display:none;
+
+z-index:9999;
+
+}
+
+
+.panel-accesibilidad.activo{
+
+display:block;
+
+}
+
+
+.btn-accesibilidad{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:.6em 1em;
+  font-size:1rem;
+  border-radius:999px; /* Siempre completamente redondeado */
+  border: none;
+  background:#ede3f7;
+  color:#691583;
+  font-weight:600;
+  transition:.2s;
+  
+}
+
+.btn-accesibilidad:hover{
+ background:#dcc6f0;
+}
+
+.btn-accesibilidad-flotante{
+
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:9999;
+  background:#691583;
+  color:#fff;
+  border-radius:999px;
+  border:2px solid #691583;
+  box-shadow:0 6px 15px rgba(0,0,0,.20);
+
+}
+
+#cambiarTexto{
+
+    border:1px solid #691583;
+    border-radius:8px;
+
+    padding:6px 10px;
+
+    background:white;
+
+    color:#333;
+
+}
+
+#modoDaltonismo{
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:6px 12px;
+
+    background:#691583;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+#modoDaltonismo:hover{
+
+    background:#8140a3;
+
+}

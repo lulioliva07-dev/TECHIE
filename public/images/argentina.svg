@@ -1,0 +1,104 @@
+<svg
+xmlns="http://www.w3.org/2000/svg"
+width="500"
+height="900"
+viewBox="0 0 500 900">
+
+<!-- MAPA DE FONDO -->
+
+<image
+href="/images/mapa.png"
+x="0"
+y="0"
+width="500"
+height="900"/>
+
+<!-- CÓRDOBA -->
+
+<circle
+id="cordoba"
+cx="220"
+cy="320"
+r="20"
+fill="#cccccc"
+stroke="red"
+stroke-width="3"/>
+
+<!-- CORRIENTES -->
+
+<circle
+id="corrientes"
+cx="300"
+cy="250"
+r="18"
+fill="#cccccc"
+stroke="red"
+stroke-width="3"/>
+
+<!-- JUJUY -->
+
+<circle
+id="jujuy"
+cx="160"
+cy="110"
+r="16"
+fill="#cccccc"
+stroke="red"
+stroke-width="3"/>
+
+<!-- TUCUMAN -->
+
+<circle
+id="tucuman"
+cx="210"
+cy="180"
+r="14"
+fill="#cccccc"
+stroke="red"
+stroke-width="3"/>
+
+<!-- BUENOS AIRES -->
+
+<circle
+id="buenos_aires"
+cx="360"
+cy="420"
+r="24"
+fill="#cccccc"
+stroke="red"
+stroke-width="3"/>
+
+<!-- MENDOZA -->
+
+<circle
+id="mendoza"
+cx="170"
+cy="350"
+r="18"
+fill="#cccccc"
+stroke="red"
+stroke-width="3"/>
+
+<!-- SAN LUIS -->
+
+<circle
+id="san_luis"
+cx="220"
+cy="330"
+r="15"
+fill="#cccccc"
+stroke="red"
+stroke-width="3"/>
+
+<!-- LA PAMPA -->
+
+<circle
+id="la_pampa"
+cx="260"
+cy="430"
+r="18"
+fill="#cccccc"
+stroke="red"
+stroke-width="3"/>
+
+</svg>

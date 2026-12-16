@@ -1,0 +1,793 @@
+body, * {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== HEADER ===== */
+
+.header {
+  height: 480px;
+  background-image: 
+    linear-gradient(rgba(250, 242, 242, 0.55), rgba(211, 198, 198, 0.55)),
+    url('/images/foto10.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* ===== BOTÓN ANIMADO ===== */
+
+.btn-animado {
+  position: relative;
+  overflow: hidden;
+  border-radius: 25px;
+  border: 2px solid #691583;
+  background-color: white;
+  color: #691583;
+  transition: color 0.3s ease-out;
+  padding: 0.75rem 2.5rem;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.btn-animado span:first-child {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #691583;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+.btn-animado:hover {
+  color: white;
+}
+
+.btn-animado:hover span:first-child {
+  transform: translateX(0);
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+  /* Fusionado: se unificaron las dos definiciones previas de .navbar.
+     Se mantiene overflow visible y el fondo blanco de la primera,
+     y el padding flexible y flex-wrap de la segunda. */
+  min-height: 90px;
+  overflow: visible !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 12px 20px;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+
+.navbar-nav .nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* Underline animation en links del navbar */
+nav ul li {
+  position: relative;
+}
+
+nav ul li:not(#usuario-menu)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 3px;
+  width: 0;
+  background-color: #691583;
+  transition: width 0.5s;
+}
+
+nav ul li:not(#usuario-menu):hover::after {
+  width: 100%;
+}
+
+nav ul li a:not(.btn-login):not(.btn-register) {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+/* ===== LOGO ===== */
+
+.logo {
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  overflow: hidden;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ===== MENÚ DE USUARIO (login / register / logout) ===== */
+
+#usuario-menu {
+  /* Fusionado: se unificaron las dos definiciones previas de #usuario-menu.
+     Se mantiene gap, align-items y margin-left de la primera,
+     y flex-wrap + justify-content de la segunda. */
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-direction: row;
+  white-space: nowrap;
+  justify-content: center;
+  margin-left: auto;
+}
+
+#usuario-menu span {
+  display: inline-block;
+  margin-bottom: 0;
+}
+
+.btn-login,
+.btn-register {
+  /* Fusionado: se unificaron las dos definiciones.
+     Se usa height: auto + min-height (más flexible y responsivo)
+     y font-size: 1rem de la segunda definición. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: 0.3s;
+  font-weight: 600;
+  margin: 10px;
+}
+
+.btn-login {
+  background: transparent;
+  border: 1px solid #691583;
+  color: #691583;
+}
+
+.btn-login:hover {
+  background: #691583;
+  color: white;
+}
+
+.btn-register {
+  background:  transparent;
+  border: 1px solid #691583;
+  color: #691583;
+}
+
+.btn-register:hover {
+  background: #691583;
+  color:white;
+}
+
+.btn-logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;      /* antes 42px */
+  padding: 6px 12px;     /* más chico */
+
+  font-size: 0.90rem;    /* texto más pequeño */
+  font-weight: 600;
+
+  border-radius: 8px;
+  border: 1px solid #dc3545;
+  background: transparent;
+  color: #dc3545;
+
+  text-decoration: none;
+  white-space: nowrap;
+  transition: .3s;
+}
+
+.btn-logout:hover {
+  background: #dc3545;
+  color: white;
+}
+
+
+.logout-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+
+/* ===== BOTÓN FLOTANTE DE CHAT (asistente) ===== */
+
+.chat-wrapper {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+
+.toggle-btn {
+  background: linear-gradient(135deg, #5454D4, #7a7aff);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+  transform: scale(1.1);
+}
+
+/* .chat-box — parte 1: posición y estructura visual */
+/* .chat-box — parte 2: estado inicial para la animación de entrada (.activo la activa) */
+.chat-box {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  width: 320px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  overflow: hidden;
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.chat-box.activo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.assistant-header {
+  background: #5454D4;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+
+.h1Asist {
+  font-size: medium;
+}
+
+.chat-history {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #f5f5f5;
+}
+
+.message {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 80%;
+}
+
+.message.user {
+  background: #5454D4;
+  color: white;
+  margin-left: auto;
+}
+
+.message.assistant {
+  background: #e4e4e4;
+  color: black;
+}
+
+.assistant-controls {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.assistant-controls input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  outline: none;
+}
+
+.assistant-controls button {
+  border: none;
+  background: #5454D4;
+  color: white;
+  padding: 10px;
+  cursor: pointer;
+}
+
+/* ===== SECCIÓN NOSOTROS ===== */
+
+.nosotros {
+  color: rgb(0, 0, 0);
+}
+
+.nosotros-pic img {
+  border-radius: 50%;
+  height: 80%;
+  object-fit: cover;
+}
+
+/* ===== SECCIÓN CURSOS ===== */
+
+.logos {
+  height: 150px;
+  width: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* ===== COLORES DE UTILIDAD ===== */
+
+.bg-purple {
+  background-color: #9b79bf !important;
+}
+
+/* ===== VENTANA CUSTOM ===== */
+
+.custom-window {
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(135deg, #e0c187, #3e3066);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.custom-window-header {
+  background-color: #bcbcbc;
+  height: 40px;
+}
+
+.circle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.circle.red    { background: #ff5f56; }
+.circle.yellow { background: #ffbd2e; }
+.circle.green  { background: #27c93f; }
+
+.custom-window-body {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.section-grande {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+/**********************************/
+
+.custom-alert {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.alert-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 1.2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.alert-box button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: black;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+
+
+/* ===== MODALES ===== */
+
+.modal-backdrop {
+  z-index: 1050 !important;
+}
+
+.modal {
+  z-index: 1060 !important;
+}
+
+/* ===== LINKS CAMUFLADOS ===== */
+
+.link-camuflado {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.link-camuflado:hover {
+  color: #0d6efd;
+}
+
+/* ===== FLECHA ANIMADA ===== */
+
+.pointer-box {
+  position: absolute;
+  top: 50%;
+  left: -150px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.arrow-right {
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 20px solid #00ccff;
+  animation: arrow-move 0.8s infinite alternate;
+}
+
+@keyframes arrow-move {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(5px); }
+}
+
+/* ===== SECCIÓN INTEGRANTES ===== */
+
+.img-uniforme {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ===== CARDS ===== */
+
+.card {
+  border-radius: 20px;
+  border: 2px solid #c6c0ba;
+}
+
+.card-img-top {
+  border-radius: 20px 20px 0 0;
+}
+
+/* ===== BOTÓN PRIMARY SM ===== */
+
+.btn.btn-primary.btn-sm {
+  background-color: transparent;
+  color: #691583;
+  border: 1px solid #691583;
+  margin-right: 10px;
+}
+
+.btn.btn-primary.btn-sm:hover {
+  background-color: #691583;
+  color: #ffffff;
+}
+
+/* ===== SECCIÓN PROGRESO ===== */
+
+.progreso-section {
+  background: #f8f4fc;
+  padding: 45px 20px;
+}
+
+.progreso-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.progreso-card h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #6f42c1;
+  font-size: 2rem;
+}
+
+.progreso-texto {
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.progress-bar-contenedor {
+  width: 100%;
+  height: 28px;
+  background: #e9dff7;
+  border-radius: 50px;
+  overflow: hidden;
+  margin: 20px 0 15px;
+}
+
+.progress-bar-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, #7b2cbf, #9d4edd);
+  color: white;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  transition: width 0.5s ease;
+}
+
+.progreso-mensaje {
+  font-size: 1rem;
+  color: #555;
+}
+
+.progreso-btn {
+  background: white;
+  color: #6f42c1;
+  border: 2px solid #6f42c1;
+  border-radius: 30px;
+  padding: 12px 24px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.progreso-btn:hover {
+  background: #6f42c1;
+  color: white;
+}
+
+/* ===== STRIP NUEVOS TUTORIALES ===== */
+
+.nuevos-tutoriales-strip {
+  margin-top: 55px;
+  padding: 38px 28px;
+  background: linear-gradient(180deg, #f7f8ff 0%, #eef2ff 100%);
+  border-radius: 28px;
+  box-shadow: 0 10px 26px rgba(31, 60, 136, 0.08);
+}
+
+.nuevos-tutoriales-strip h3 {
+  color: #1f3c88;
+  font-weight: 800;
+  font-size: 2rem;
+  margin-bottom: 28px;
+}
+
+.btn-nuevo-tutorial {
+  display: inline-block;
+  background: white;
+  color: #1f3c88;
+  text-decoration: none;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 2px solid #d9e3ff;
+  box-shadow: 0 6px 16px rgba(31, 60, 136, 0.08);
+  transition: all 0.25s ease;
+  min-width: 220px;
+  text-align: center;
+}
+
+.btn-nuevo-tutorial:hover {
+  background: #1f3c88;
+  color: white;
+  border-color: #1f3c88;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 18px rgba(31, 60, 136, 0.18);
+}
+
+/* ===== FOOTER ===== */
+
+.pie-pagina {
+  background-color: #111;
+  color: white;
+  padding: 3rem 1rem;
+}
+
+.pie-pagina .contenedor-piepagina {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.info {
+  flex-basis: 24%;
+  text-align: center;
+}
+
+.footer {
+  background-color: #9b79bf;
+  height: 60px;
+  color: white;
+  text-align: center;
+  line-height: 60px;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+
+
+/* ===== RESPONSIVE ===== */
+
+/* Texto extra grande */
+body.texto-extra .logo {
+  width: 55px;
+  height: 55px;
+}
+
+/* Tablet (992px) */
+@media (max-width: 992px) {
+  .navbar {
+    justify-content: center;
+    min-height: auto;
+    padding: 10px 16px;
+  }
+
+  .navbar-nav {
+    justify-content: center;
+  }
+
+  #usuario-menu {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Mobile (768px) */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 0.85rem;
+    min-height: 32px;
+  }
+
+  #usuario-menu {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+    gap: 8px;
+  }
+
+  .btn-login,
+  .btn-register,
+  .btn-logout {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    min-height: 36px;
+  }
+
+  .logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .nosotros {
+    flex-direction: column !important;
+    height: auto;
+  }
+
+  .nosotros-pic img {
+    height: 50vh;
+  }
+
+  .pie-pagina .contenedor-piepagina {
+    flex-direction: column !important;
+    align-items: center;
+  }
+
+  .info {
+    flex-basis: 100% !important;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Mobile chico (480px) */
+@media (max-width: 480px) {
+  .navbar-nav {
+    gap: 6px;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .btn-login,
+  .btn-register,
+  .btn-logout {
+    font-size: 0.8rem;
+    padding: 7px 10px;
+  }
+}
+
+@media (max-width: 1200px) {
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  #usuario-menu {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+}
