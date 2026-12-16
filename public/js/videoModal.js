@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
             videoModal.show();
         };
 
-        // PRIORIDAD 1: Si viene de Login (siempre debe mostrarse)
+
         if (params.get("login") === "ok") {
             showVideoModal();
             // Limpieza de URL
@@ -22,9 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return; // Salimos para no ejecutar la lógica de sessionStorage
         }
 
-        // PRIORIDAD 2: Primera vez que entra en esta sesión de navegador
-        // Usamos sessionStorage para que si cierra la pestaña y vuelve, salga de nuevo.
-        // Si prefieres que SOLO salga una vez en la vida del usuario, usa localStorage.
+        
         if (!sessionStorage.getItem("videoMostradoEnSesion")) {
             showVideoModal();
             sessionStorage.setItem("videoMostradoEnSesion", "true");
