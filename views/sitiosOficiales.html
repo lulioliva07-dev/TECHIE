@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techie</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tu CSS personalizado -->
+    <link rel="stylesheet" href="/css/sitiooficial.css">
+    <link rel="stylesheet" href="/css/accesibilidad.css">
+</head>
+
+<body>
+
+
+    <!-- Header -->
+<header class="header text-black py-5">
+<nav class="navbar navbar-expand-lg shadow-sm container rounded-3 px-4">
+    <img src="/images/logotechie.webp" alt="Logo de Techie" class="logo me-3">
+    <ul class="navbar-nav ms-auto d-flex flex-row gap-3">
+        <li class="nav-item"><a class="nav-link text-dark" href="/">Inicio</a></li>
+    </ul>
+
+    <button id="btnAccesibilidad" class="btn-accesibilidad">
+     Ajustes
+    </button>
+</nav>
+</header>    
+
+<!-- Barra de búsqueda -->
+<div class="input-group mb-4 mt-4 w-75 mx-auto">
+  <span class="input-group-text bg-primary text-white" id="busqueda-icono">
+    🔍
+  </span>
+  <input type="text" id="buscador" class="form-control fs-4" placeholder="Buscar institución..." aria-label="Buscar institución" aria-describedby="busqueda-icono">
+</div>
+
+
+
+  <!-- Sitios oficiales -->
+  <main class="container my-5">
+    <h2 class="text-center mb-4 fs-2">En esta seccion encontraras links de los <span class="fw-bold text-dark">Sitios Oficiales</span> de cada entidad</h2>
+    <p class="text-center fs-3 text-decoration-none">Portal confiable para acceder a sitios oficiales sin riesgos. Solo debes <span class="fw-bold text-decoration-underline">hacer click en "Ir al sitio".</span></p>
+  </main>
+
+    <section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+      <!-- Banco Nación -->
+      <div class="col tarjeta" data-nombre="banco nacion">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="/images/banconacion_logo.jpeg" class="card-img-top img-fluid mx-auto d-block" style="max-width: 150px;" alt="Banco Nación">
+          <div class="card-body">
+            <h5 class="card-title fs-2">Banco Nación</h5>
+            <p class="card-text fs-4">Ingresá al sitio oficial del Banco Nación para trámites o consultas seguras.</p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="https://www.bna.com.ar" target="_blank" class="btn btn-primary w-100 btn-lg">Ir al sitio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANSES -->
+      <div class="col tarjeta" data-nombre="anses">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="/images/anses.jpg" class="card-img-top img-fluid mx-auto d-block" style="max-width: 150px;" alt="ANSES">
+          <div class="card-body">
+            <h5 class="card-title fs-2">ANSES</h5>
+            <p class="card-text fs-4">Consultá tu jubilación, asignaciones o turnos directamente desde el portal oficial.</p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="https://www.anses.gob.ar" target="_blank" class="btn btn-primary w-100 btn-lg">Ir al sitio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAMI -->
+      <div class="col tarjeta" data-nombre="pami">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="/images/pami.jpeg" class="card-img-top img-fluid mx-auto d-block" style="max-width: 150px;" alt="PAMI">
+          <div class="card-body">
+            <h5 class="card-title fs-2">PAMI</h5>
+            <p class="card-text fs-4">Accedé a tus turnos médicos, recetas y más desde el sitio oficial de PAMI.</p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="https://www.pami.org.ar" target="_blank" class="btn btn-primary w-100 btn-lg">Ir al sitio</a>
+          </div>
+        </div>
+      </div>
+      
+
+      <!-- CiDi -->
+      <div class="col tarjeta" data-nombre="cidi">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="/images/cidi.png" class="card-img-top img-fluid mx-auto d-block" style="max-width: 150px;" alt="Cidi">
+          <div class="card-body">
+            <h5 class="card-title fs-2">CiDi</h5>
+            <p class="card-text fs-4">Sitio oficial donde el Ciudadano accede de forma simple, en un único lugar y con una misma cuenta de usuario a todos los trámites y servicios digitales que brinda el Gobierno de la provincia de Córdoba.</p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="https://cidi.cba.gov.ar/portal-publico/" target="_blank" class="btn btn-primary w-100 btn-lg">Ir al sitio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mi Argentina -->
+      <div class="col tarjeta" data-nombre="miargentina">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="/images/miargentina.png" class="card-img-top img-fluid mx-auto d-block" style="max-width: 150px;" alt="Miargentina">
+          <div class="card-body">
+            <h5 class="card-title fs-2">Mi Argentina</h5>
+            <p class="card-text fs-4">Ingresá al sitio oficial de tu perfil digital ciudadano para gestionar trámites, sacar turnos, acceder a tus credenciales y recibir información personalizada.</p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="https://www.argentina.gob.ar/miargentina" target="_blank" class="btn btn-primary w-100 btn-lg">Ir al sitio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bancor -->
+      <div class="col tarjeta" data-nombre="bancor">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="/images/bancor.png" class="card-img-top img-fluid mx-auto d-block" style="max-width: 150px;" alt="Bancor">
+          <div class="card-body">
+            <h5 class="card-title fs-2">Bancor</h5>
+            <p class="card-text fs-4">Ingresá al sitio oficial del Bancor para trámites o consultas seguras.</p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="https://www.bancor.com.ar" target="_blank" class="btn btn-primary w-100 btn-lg">Ir al sitio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Turismo City -->
+      <div class="col tarjeta" data-nombre="turismocity">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="/images/turismocity.jpg" class="card-img-top img-fluid mx-auto d-block" style="max-width: 150px;" alt="Turismo City">
+          <div class="card-body">
+            <h5 class="card-title fs-2">Turismo City</h5>
+            <p class="card-text fs-4">Ingresá al sitio oficial de TurismoCity metabuscador de vuelos y agente de viajes.</p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="https://www.turismocity.com.ar/" target="_blank" class="btn btn-primary w-100 btn-lg">Ir al sitio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plataforma 10 -->
+      <div class="col tarjeta" data-nombre="plataforma10">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="/images/plataforma10.png" class="card-img-top img-fluid mx-auto d-block" style="max-width: 150px;" alt="Plataforma 10">
+          <div class="card-body">
+            <h5 class="card-title fs-2">Plataforma 10</h5>
+            <p class="card-text fs-4">Ingresá al sitio oficial de la Plataforma líder en Argentina y países limítrofes, especializada en la venta de pasajes de micro de larga distancia.</p>
+          </div>
+          <div class="card-footer bg-transparent border-0">
+            <a href="https://www.plataforma10.com.ar/" target="_blank" class="btn btn-primary w-100 btn-lg">Ir al sitio</a>
+          </div>
+        </div>
+      </div>
+
+
+
+    </section>
+
+  <!-- Consejos de seguridad -->
+  <section class="container my-5 bg-white p-4 rounded shadow-sm">
+    <h2 class="mb-3 fs-3">🛡️ Consejos para evitar estafas</h2>
+    <ul class="list-group list-group-flush fs-5">
+      <li class="list-group-item fs-3">✅ Usá siempre sitios con dirección que empiece con <strong>https://</strong></li>
+      <li class="list-group-item fs-3">✅ Nunca compartas tus contraseñas o claves bancarias</li>
+      <li class="list-group-item fs-3">✅ Desconfiá de mensajes por WhatsApp o llamadas pidiendo datos</li>
+      <li class="list-group-item fs-3">✅ Consultá con familiares o llamá a líneas oficiales</li>
+    </ul>
+  </section>
+
+
+
+
+<!-- Pie de Página -->
+<footer class="bg-secondary text-dark py-5">
+  <div class="container">
+    <div class="row text-center text-md-start align-items-start">
+
+      <!-- TEXTO -->
+      <div class="col-md-3 mb-4">
+        <h5>¡Aquí nos podés encontrar! 📍</h5>
+        <p>Este espacio es para que te acerques a despejar dudas</p>
+      </div>
+
+      <!-- MAPA -->
+      <div class="col-md-3 mb-4">
+        <div class="ratio ratio-4x3 rounded shadow">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.0541038773235!2d-64.18963992591799!3d-31.412635396067238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x943298789b459673%3A0x882d3d38b203d4f!2sEspacios%20Mujeres%20Tec!5e0!3m2!1ses!2sar!4v1750975172042!5m2!1ses!2sar"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- FORMULARIO DE EMAIL -->
+      <div class="col-md-3 mb-4">
+        <h5>¡Contactanos!</h5>
+        <p>Mandanos tu duda por Gmail</p>
+        <p>📩 Techiefour@gmail.com</p>
+      </div>
+
+      <!-- WHATSAPP -->
+      <div class="col-md-3 mb-4">
+        <h5>¿Preferís WhatsApp?</h5>
+        <p>También podés contactarnos por aquí:</p>
+        <a href="https://wa.me/5493512345678" target="_blank" class="btn btn-success w-100">
+          <i class="fa fa-whatsapp me-2"></i>+54 9 351 234-5678
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Pie final -->
+    <p class="text-center mt-4 mb-0">TECHIE &copy; 2024 Cervantes, Córdoba, Argentina</p>
+  </div>
+
+</footer>
+
+    <div id="panelAccesibilidad" class="panel-accesibilidad">
+
+
+            <h5>
+            Accesibilidad
+            </h5>
+
+
+            <label>
+            🔤 Tamaño de letra
+            </label>
+
+
+            <select id="cambiarTexto">
+
+              <option value="texto-normal">
+              Normal
+              </option>
+
+              <option value="texto-grande">
+              Grande
+              </option>
+
+              <option value="texto-extra">
+              Extra grande
+              </option>
+
+            </select>
+
+
+
+        <hr>
+
+
+
+        <label>
+        👁 Modo Accesible
+        </label>
+
+
+        <button id="modoDaltonismo">
+        Activar
+        </button>
+
+
+    </div>
+
+
+  <!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/sitiooficial.js"></script>  
+<script src="/js/accesibilidad.js"></script>
+</body>
+</html>
