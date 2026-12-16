@@ -94,8 +94,6 @@ body {
 
 /**************************************************************************************************/
 
-  /* Paleta del sitio: violetas de admin.css / tutoriales (#691583, #6f42c1, #d6c4e9) sobre fondo #f4f7fb.
-     Para distinguir categorías se suman naranja y verde agua, validados para daltonismo junto al violeta. */
   :root {
     color-scheme: light;
     --bg: #f4f7fb;
