@@ -21,9 +21,6 @@ body, * {
 /*---------------------------------------------------------------------------------------------------*/
 
 .navbar {
-  /* Fusionado: se unificaron las dos definiciones previas de .navbar.
-     Se mantiene overflow visible y el fondo blanco de la primera,
-     y el padding flexible y flex-wrap de la segunda. */
   min-height: 90px;
   overflow: visible !important;
   display: flex;
@@ -86,9 +83,8 @@ nav ul li a {
       background-color: #125aa3;
     }
 
+/*--------------------------------------------------*/
 
-    /*--------------------------------------------------*/
-/* Footer personalizado */
 .pie-pagina {
   background-color: #111;
   color: white;
@@ -119,7 +115,7 @@ nav ul li a {
 
 /*---------------------------------------------------------------------------------------------------*/
 
-/* Responsive tweaks - Bootstrap maneja la mayoría */
+
 
 @media (max-width: 768px) {
   .pie-pagina .contenedor-piepagina {
