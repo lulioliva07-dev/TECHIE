@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente Techie</title>
+  <link rel="stylesheet" href="/css/assistant.css">
+  <link rel="stylesheet" href="/css/accesibilidad.css">
+
+</head>
+
+<body>
+
+  <div class="assistant-page">
+    <div class="assistant-card">
+
+      <button class="btn-volver" onclick="history.back()">
+        ← Volver
+      </button>
+      
+      <div class="assistant-header">
+
+        <h1>Asistente Techie</h1>
+        <p>Consultá sobre los temas de los cursos</p>
+      </div>
+
+      <div id="chatHistory" class="chat-history">
+        <div class="message assistant">
+          ¡Hola! Soy el asistente de Techie. Podés escribirme o hablarme.
+        </div>
+      </div>
+
+      <div class="assistant-controls">
+        <button id="voiceBtn" type="button">🎤</button>
+        <input type="text" id="userInput" placeholder="Escribí tu pregunta...">
+        <button id="sendBtn" type="button">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/assistant.js"></script>
+  <script src="/js/accesibilidad.js"></script>
+</body>
+</html>
