@@ -2,7 +2,7 @@ const extra = document.getElementById("login-extra");
 const titulo = document.getElementById("login-title");
 const subtitulo = document.getElementById("login-subtitle");
 
-// 🔥 APLICAR ACCESIBILIDAD DESDE REGISTRO
+
 
 const fontSize = document.getElementById("font_size");
 
@@ -28,7 +28,7 @@ if(fontSize){
 
 }
 
-// 🔥 AL CARGAR
+
 window.addEventListener("load", () => {
 
   // limpiar temp anterior
@@ -58,7 +58,7 @@ window.addEventListener("load", () => {
 });
 
 
-// 🔥 MOSTRAR / OCULTAR PASSWORD
+
 function togglePassword(id) {
 
   const input = document.getElementById(id);
@@ -104,7 +104,7 @@ function resetPasswordFields() {
 
 
 
-// 🔥 VALIDAR PASSWORDS
+
 function validarPasswords(){
 
   const pass =
@@ -131,7 +131,7 @@ function validarPasswords(){
 }
 
 
-// 🔥 EDAD DINÁMICA
+
 const edadRange =
   document.getElementById("edadRange");
 
@@ -145,7 +145,7 @@ edadRange.addEventListener("input", () => {
 });
 
 
-// 🔥 UBICACIÓN
+
 const cordoba =
   document.getElementById("cordoba");
 
@@ -173,14 +173,14 @@ cordoba.addEventListener("change", () => {
 });
 
 
-// 🔥 STEPS
+
 const steps =
   document.querySelectorAll(".step");
 
 let current = 0;
 
 
-// 🔥 MOSTRAR PASO
+
 function mostrarPaso(index){
 
   // ocultar todos
@@ -218,7 +218,7 @@ function mostrarPaso(index){
 }
 
 
-// 🔥 BOTONES SIGUIENTE
+
 document.querySelectorAll(".next")
 .forEach(btn => {
 
@@ -267,7 +267,7 @@ document.querySelectorAll(".next")
     });
 
 
-    // 🔥 VALIDAR PASSWORDS
+    
     if(current === 1){
 
       if(!validarPasswords()){
@@ -279,7 +279,7 @@ document.querySelectorAll(".next")
     }
 
 
-    // 🔥 SI TODO OK
+    
     if(valido){
 
       console.log(
@@ -385,7 +385,7 @@ document.querySelectorAll(".next")
       }
 
 
-      // 🔥 ÚLTIMO PASO
+     
       if(current === steps.length - 1){
 
         const dataFinal = {
@@ -461,7 +461,7 @@ document.querySelectorAll(".next")
       }
 
 
-      // 🔥 GUARDAR PASOS INTERMEDIOS
+      
       fetch('/guardar-paso-registro', {
 
         method: 'POST',
@@ -493,7 +493,7 @@ document.querySelectorAll(".next")
 });
 
 
-// 🔥 BOTONES ATRÁS
+
 document.querySelectorAll(".prev")
 .forEach(btn => {
 
@@ -508,5 +508,5 @@ document.querySelectorAll(".prev")
 });
 
 
-// 🔥 INICIAR
+
 mostrarPaso(0);
