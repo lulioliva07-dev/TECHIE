@@ -37,7 +37,7 @@ async function sendMessage(customText = null) {
 
   userInput.value = "";
 
-  // 👉 Crear mensaje "Escribiendo..."
+
   const loading = document.createElement("div");
   loading.classList.add("message", "assistant");
   loading.textContent = "Escribiendo...";
@@ -58,7 +58,7 @@ async function sendMessage(customText = null) {
 
     const data = await response.json();
 
-    // 👉 Eliminar "Escribiendo..."
+   
     chatHistory.removeChild(loading);
 
     appendMessage(data.reply, "assistant");
@@ -73,7 +73,7 @@ async function sendMessage(customText = null) {
   } catch (error) {
     console.error(error);
 
-    // 👉 También eliminar si hay error
+   
     chatHistory.removeChild(loading);
 
     appendMessage("Ocurrió un error al conectar con el assistant.", "assistant");
