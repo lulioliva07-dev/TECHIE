@@ -1,8 +1,4 @@
-// =====================================================================
-// TECHIE - ENTRADA DE DATOS DENTRO DE LOS TUTORIALES
-// Registra: confianza inicial, "no entendí", tiempo por paso, uso de la
-// lectura en voz alta y la encuesta final. Todo se envía a /api/*.
-// =====================================================================
+
 (function () {
   const cuerpo = document.body;
   const tutorialId = Number(cuerpo.dataset.tutorial);
@@ -20,7 +16,7 @@
       .catch(() => null);
   }
 
-  // ---------- Escalas de botones (1 a 5, o sí / con ayuda / no) ----------
+ 
   function activarEscalas(raiz) {
     raiz.querySelectorAll(".escala").forEach((grupo) => {
       grupo.querySelectorAll(".opcion").forEach((boton) => {
@@ -35,7 +31,7 @@
   }
   activarEscalas(document);
 
-  // ---------- Pregunta antes de empezar (solo paso 1) ----------
+  
   const inicio = document.getElementById("encuesta-inicio");
   if (inicio) {
     const escala = inicio.querySelector(".escala");
@@ -54,7 +50,7 @@
     if (omitir) omitir.addEventListener("click", () => { inicio.hidden = true; });
   }
 
-  // ---------- "No entendí este paso" ----------
+ 
   const botonNoEntendi = document.getElementById("btnNoEntendi");
   if (botonNoEntendi) {
     botonNoEntendi.addEventListener("click", async () => {
@@ -69,7 +65,7 @@
     });
   }
 
-  // ---------- Uso de la lectura en voz alta ----------
+  
   const botonLeer = document.getElementById("btnLeer");
   if (botonLeer) {
     let registrado = false;
@@ -80,7 +76,7 @@
     });
   }
 
-  // ---------- Tiempo en el paso (solo cuenta cuando la pestaña está visible) ----------
+  
   let acumulado = 0;
   let desde = document.visibilityState === "visible" ? Date.now() : null;
   let tiempoEnviado = false;
@@ -108,7 +104,7 @@
   // "Finalizar" no cambia de página, por eso se envía también al hacer clic.
   document.querySelectorAll(".acciones .btn-principal").forEach((b) => b.addEventListener("click", enviarTiempo));
 
-  // ---------- Encuesta final ----------
+  
   const final = document.getElementById("encuesta-final");
   if (final) {
     const boton = document.getElementById("enviarEncuesta");
