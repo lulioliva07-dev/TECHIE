@@ -1,4 +1,4 @@
-// Panel de telemetría (admin): pide los datos procesados y dibuja los gráficos.
+
 const selTutorial = document.getElementById("selTutorial");
 const selFiltro = document.getElementById("selFiltro");
 const graficos = {};
@@ -46,7 +46,7 @@ function celda(fila, texto, clase) {
 }
 
 function pintar(datos) {
-  // Selector de tutoriales (se llena una sola vez)
+ 
   if (selTutorial.options.length === 1) {
     datos.tutoriales.forEach((t) => selTutorial.add(new Option(t.titulo, t.id)));
   }
@@ -65,7 +65,7 @@ function pintar(datos) {
     )
   );
 
-  // Gráfico principal: etiqueta incluye el tutorial si se están viendo todos
+  
   const verTodos = !selTutorial.value;
   const etiquetas = pasos.map((p) => (verTodos ? p.titulo + " · P" : "Paso ") + p.paso_nro);
   dibujar(
@@ -104,7 +104,7 @@ function pintar(datos) {
     celda(fila, p.pct_voz + "%");
   });
 
-  // Cruces con el perfil del usuario
+  
   dibujar("graficoLetra", barras(
     datos.porLetra.map((g) => g.grupo + " (" + g.visitas + ")"),
     datos.porLetra.map((g) => g.promedio_seg),
