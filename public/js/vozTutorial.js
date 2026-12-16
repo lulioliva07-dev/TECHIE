@@ -1,6 +1,6 @@
-// ===============================
+
 // LECTOR DE VOZ - TECHIE
-// ===============================
+
 
 let lectura = null;
 let hablando = false;
@@ -44,9 +44,9 @@ function iniciarLectura() {
 
     let texto = textoPaso.innerText;
 
-    // ===============================
+    
     // LIMPIAR EL TEXTO PARA LA LECTURA
-    // ===============================
+    
 
     // Eliminar emojis
     texto = texto.replace(
@@ -54,7 +54,7 @@ function iniciarLectura() {
         ""
     );
 
-    // Reemplazar símbolos comunes por palabras
+    
     texto = texto
         .replace(/\$/g, " pesos ")
         .replace(/€/g, " euros ")
@@ -64,16 +64,16 @@ function iniciarLectura() {
         .replace(/@/g, " arroba ")
         .replace(/°/g, " grados ");
 
-    // Reemplazar viñetas por una pausa
+    
     texto = texto.replace(/[•▪◦◉●]/g, ". ");
 
-    // Convertir saltos de línea en pausas
+    
     texto = texto.replace(/\n+/g, ". ");
 
-    // Reemplazar múltiples puntos por uno solo
+   
     texto = texto.replace(/\.{2,}/g, ".");
 
-    // Eliminar espacios repetidos
+    
     texto = texto.replace(/\s+/g, " ").trim();
 
     lectura = new SpeechSynthesisUtterance(texto);
