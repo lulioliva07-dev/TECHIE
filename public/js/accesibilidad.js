@@ -5,7 +5,7 @@ window.addEventListener("DOMContentLoaded", () => {
     .then(res => res.json())
     .then(data => {
 
-      // ===== CARGAR TAMAÑO DE LETRA DESDE USUARIO =====
+    
 
       document.documentElement.classList.remove(
         "texto-normal",
@@ -35,8 +35,7 @@ window.addEventListener("DOMContentLoaded", () => {
       }
 
 
-      // ===== CARGAR DALTONISMO DESDE SESSION =====
-
+    
       let daltonismo =
       sessionStorage.getItem("daltonismo");
 
@@ -49,8 +48,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
       }
 
-      // ===== SINCRONIZAR SELECT DE LETRA =====
-
+     
       let textoGuardado =
       sessionStorage.getItem("tamañoTexto");
 
@@ -184,7 +182,6 @@ if(btnAccesibilidad && panel){
 
 }
 
-// Cerrar panel al hacer click fuera
 
 document.addEventListener("click", (e)=>{
 
@@ -204,7 +201,6 @@ document.addEventListener("click", (e)=>{
 });
 
 
-// CAMBIO DE LETRA
 
 const selector =
 document.getElementById("cambiarTexto");
@@ -235,7 +231,7 @@ tamaño
 
 
 
-// guardamos elección
+
 
 sessionStorage.setItem(
 "tamañoTexto",
