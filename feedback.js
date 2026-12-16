@@ -1,20 +1,11 @@
-// =====================================================================
-// TECHIE - SISTEMA DE RECOLECCIÓN Y ANÁLISIS DE DATOS
-//
-//   ENTRADA        →  PROCESAMIENTO              →  SALIDA
-//   (feedback)        (consultas + indicadores)     (dashboard + informe Word/PDF)
-//
-// Este módulo agrupa las tres etapas para que el profe pueda ver el
-// flujo completo en un solo archivo.
-// =====================================================================
 
 const ETIQUETAS_LOGRO = { si: "Lo hizo solo/a", ayuda: "Lo hizo con ayuda", no: "No pudo hacerlo" };
 
 module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarAdmin }) {
 
-  // -------------------------------------------------------------------
+  
   // Utilidades
-  // -------------------------------------------------------------------
+ 
   const all = (sql, params = []) =>
     new Promise((resolve, reject) =>
       db.all(sql, params, (err, rows) => (err ? reject(err) : resolve(rows))));
@@ -38,9 +29,9 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
 
   const porcentaje = (parte, total) => (total > 0 ? Math.round((parte / total) * 100) : null);
 
-  // =====================================================================
-  // 1) ENTRADA DE DATOS
-  // =====================================================================
+ 
+  // ENTRADA DE DATOS
+
 
   const logErr = (e) => { if (e) console.error("feedback (crear tablas):", e.message); };
 
@@ -77,7 +68,7 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
     db.run(`CREATE INDEX IF NOT EXISTS idx_eventos_tutorial ON eventos_tutorial (tutorial_id, tipo)`, logErr);
   });
 
-  // Antes de empezar un tutorial: "¿qué tan seguro/a te sentís?"
+  
   app.post("/api/feedback/inicio", verificarSesion, async (req, res) => {
     const tutorialId = entero(req.body.tutorial_id, 1, 1e9);
     const confianza = entero(req.body.confianza_antes, 1, 5);
@@ -128,7 +119,7 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
     }
   });
 
-  // Eventos sueltos dentro de un paso
+
   const TIPOS_EVENTO = ["no_entendi", "tiempo_paso", "uso_voz"];
 
   app.post("/api/evento", verificarSesion, async (req, res) => {
@@ -158,9 +149,9 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
     }
   });
 
-  // =====================================================================
-  // 2) PROCESAMIENTO
-  // =====================================================================
+ 
+  // PROCESAMIENTO
+  
 
   const FILTROS = { "3dias": 3, semana: 7, mes: 30, trimestre: 90 };
 
@@ -341,7 +332,7 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
       tasaSinVoz: tasaGrupo(sinVoz),
     };
 
-    // ---------- Histograma de pasos con problemas (todos los tutoriales juntos) ----------
+ 
     const porPaso = new Map();
     filasPaso.forEach((f) => {
       if (!f.noEntendi && !f.abandonos) return;
@@ -358,7 +349,7 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
       return p;
     });
 
-    // ---------- Histograma de claridad (1 a 5) ----------
+  
     const histClaridad = [1, 2, 3, 4, 5].map((v) => ({ valor: v, total: respuestas.filter((f) => f.claridad === v).length }));
 
     // ---------- Puntos para el gráfico 3D: una persona = un punto (anónimo) ----------
@@ -366,14 +357,14 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
       .filter((u) => u.edad !== null && u.edad !== undefined && u.iniciados > 0)
       .map((u) => ({ edad: u.edad, iniciados: u.iniciados, completados: u.completados }));
 
-    // ---------- Distribución de "¿pudo hacerlo?" ----------
+
     const logro = ["si", "ayuda", "no"].map((k) => ({
       clave: k,
       nombre: ETIQUETAS_LOGRO[k],
       total: respuestas.filter((f) => f.logro === k).length,
     }));
 
-    // ---------- Ubicación ----------
+
     const ubicaciones = [...usuarios.reduce((m, u) => {
       const nombre = (u.ubicacion || "").trim();
       if (!nombre || nombre === "-" || nombre.length < 3) return m;
@@ -381,7 +372,7 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
       return m;
     }, new Map()).entries()].map(([nombre, total]) => ({ nombre, total })).sort((a, b) => b.total - a.total);
 
-    // ---------- Conclusiones en palabras ----------
+
     const conclusiones = [];
     const conMuestra = porTutorial.filter((t) => t.iniciaron >= 3);
     if (conMuestra.length >= 2) {
@@ -415,7 +406,7 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
       conclusiones.push("Todavía no hay respuestas a la encuesta final. Los indicadores de satisfacción y confianza aparecerán cuando los usuarios terminen tutoriales.");
     }
 
-    // ---------- Comentarios escritos en la encuesta final (anónimos) ----------
+ 
     const comentarios = feedbackReal
       .filter((f) => f.comentario)
       .sort((a, b) => String(b.fecha_final || b.fecha).localeCompare(String(a.fecha_final || a.fecha)))
@@ -436,9 +427,9 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
     };
   }
 
-  // =====================================================================
-  // 3) SALIDA DE DATOS
-  // =====================================================================
+  
+  // SALIDA DE DATOS
+
 
   app.get("/admin/api/dashboard", verificarSesion, verificarAdmin, async (req, res) => {
     try {
@@ -449,11 +440,6 @@ module.exports = function iniciarFeedback(app, db, { verificarSesion, verificarA
     }
   });
 
-  // ---------------------------------------------------------------------
-  // Informe de comentarios y encuestas: se ve en pantalla, se imprime /
-  // guarda como PDF desde el navegador y se descarga como Word (.doc).
-  // No usa librerías extra: Word abre sin problema un HTML guardado como .doc.
-  // ---------------------------------------------------------------------
   const h = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const fechaAR = (f) => {
